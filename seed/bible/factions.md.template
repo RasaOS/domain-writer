@@ -1,0 +1,58 @@
+# Factions
+
+Groups, organizations, classes, and social formations operating
+in the world. Each one's public face, real agenda, leaders,
+membership, and current conflicts.
+
+---
+
+## Faction Template
+
+For each faction, use the shape below.
+
+### <Faction name>
+
+- **Canonical spelling:** <name>
+- **Type:** <e.g., secret society, government body, family,
+  guild, gang, religion, school, corporation>
+- **Public face:** <what the world thinks they are>
+- **Real agenda:** <what they're actually doing>
+- **Founded / origin:** <when, by whom>
+- **Leader(s):** <names; link to characters/<name>.md>
+- **Members (named):** <characters who belong>
+- **Members (unnamed mass):** <numerical scale; typical rank-and-file>
+- **Territory / base:** <where; link to setting/locations/>
+- **Symbol / sigil / colors:** <visual identity>
+- **Allies:** <other factions; nature of the alliance>
+- **Enemies:** <other factions; nature of the conflict>
+- **Current state:** <ascendant, declining, fractured, hunting>
+- **Secrets:** <what the faction itself is hiding; reference
+  ledgers/knowledge.md for who knows>
+- **Notes:** <freeform>
+
+---
+
+<!-- Add faction entries below as the story develops. Keep them
+     in order of importance or alphabetical — your call, just be
+     consistent. Don't pre-author factions the story doesn't need.
+
+     Some faction archetypes to consider for fiction in general:
+     - The visible authority (police, government, school admin)
+     - The hidden authority (the real power behind the scenes)
+     - The hereditary class (old money, founding families)
+     - The outsiders (immigrants, runaways, the persecuted)
+     - The wild card (a faction whose agenda isn't yet clear)
+
+     Don't add a faction unless it has a function. A list of
+     window-dressing groups dilutes the canon. -->
+
+---
+
+## See also
+
+- `bible/world.md` — the world this factions operate in
+- `bible/mythology.md` — deep-history factions / orders
+- `characters/` — members of each faction
+- `ledgers/relationships.md` — pair-level dynamics including
+  inter-faction tensions
+- `ledgers/knowledge.md` — who knows about each faction's secrets

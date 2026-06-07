@@ -1,0 +1,92 @@
+# CLAUDE.md
+
+Working contract for Claude Code sessions in this writing project.
+Seeded by `rasa.domain.writer` at install time. The project owns
+this file forever — edit freely.
+
+> Which Element is installed (and at what version) is recorded in
+> `.claude/rasa.lock.json`. The Element's `content/` defines the
+> skills, rules, and agents available to you in this project.
+
+---
+
+## What this project is
+
+<!-- One paragraph. Title. Format (novel / TV / film / graphic novel
+     / short story collection). Length (page count / season + episode
+     count / runtime). Era (year, season, decade). Place (real-world
+     or imagined). One-line premise. -->
+
+## Format
+
+- **Units:** <!-- chapters / episodes / acts / issues / parts -->
+- **Count:** <!-- how many of them -->
+- **Length:** <!-- average per unit (pages / minutes / scenes) -->
+- **Total runtime / length:** <!-- aggregate target -->
+
+## POV
+
+<!-- Who's the camera. What tense. What they can and cannot see.
+     Direct-address conventions if any. See voice/pov.md for the
+     full specification. -->
+
+## Voice / tone baseline
+
+<!-- The register, the texture, the affect. What this story
+     sounds like. If a voice benchmark passage is already
+     validated, reference it here (and at voice/benchmarks/).
+     See voice/style-guide.md for the full specification. -->
+
+## Hard rules
+
+<!-- Project-specific hard rules. These OVERRIDE the domain's
+     generic rules where they conflict.
+
+     Examples:
+     - No anachronisms beyond date X.
+     - Don't show what character Y is doing off-camera.
+     - Don't use em dashes (or do — set the rule explicitly).
+     - Don't soften the tone register.
+     - Names are canonical per bible/glossary.md — never adapt.
+     - Confidentiality: don't paste story content into web searches.
+-->
+
+## Workflow expectations
+
+<!-- How a typical session goes.
+
+     Examples:
+     - When asked to draft a scene, read plot/beats.md first, then
+       relevant characters/, then voice/style-guide.md, then write.
+     - New scene files go in manuscript/<part>/ with NN-DATE-SLUG.md.
+     - Canon decisions made in conversation get committed to bible/
+       or characters/ in the same turn.
+     - Open questions go in ledgers/open-questions.md, not in chat.
+     - Continuity checks happen against ledgers/knowledge.md +
+       ledgers/scene-state.md + ledgers/timeline.md.
+     - Voice checks run against voice/benchmarks/<character>.md.
+-->
+
+## What NOT to do
+
+<!-- Anti-patterns specific to this project.
+
+     Examples:
+     - Don't restructure the project layout without explicit go-ahead.
+     - Don't rewrite passages already approved unless asked.
+     - Don't drift the voice toward generic narrative tone.
+     - Don't invent canon that contradicts bible/.
+     - Don't push to remote without a manual review.
+-->
+
+## See also
+
+- `bible/` — the world's canonical facts
+- `characters/` — one file per character
+- `plot/spine.md` — top-level arc
+- `voice/style-guide.md` — voice and style rules
+- `ledgers/` — working-memory craft instruments (knowledge,
+  foreshadow, timeline, negative-space, scene-state, …)
+- `.claude/rasa.lock.json` — installed Element name + version +
+  pinned SHA
+- `MEMORY.md` — persistent-memory index across sessions

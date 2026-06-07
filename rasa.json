@@ -1,0 +1,228 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.3.0",
+  "name": "rasa.domain.writer",
+  "version": "0.1.0",
+  "kind": "domain",
+  "aliases": [
+    "domain-writer"
+  ],
+  "description": "Story-agnostic domain kit for writing fiction — bible, characters, plot, voice, and craft ledgers, format-neutral across novel/TV/film.",
+  "source": {
+    "repo": "https://github.com/RasaOS/domain-writer",
+    "branch": "main"
+  },
+  "tier": "Pro",
+  "capabilities": [
+    "writing.draft-scene",
+    "writing.beat-out",
+    "writing.voice-check",
+    "writing.foreshadow-trace",
+    "writing.continuity-ledger",
+    "writing.negative-space-ledger",
+    "writing.canon-discipline",
+    "writing.pov-discipline"
+  ],
+  "permissions": [
+    "fs:write",
+    "shell:exec"
+  ],
+  "requires": {},
+  "rasa": {
+    "role": "domain-element",
+    "shape_pattern": "toolkit",
+    "note": "Toolkit-pattern domain (Pattern 1 per domain-core/content/SHAPE.md). Same shape as rasa.domain.code; ships writing-craft skills / rules / agents instead of engineering. Per-story workspace material (bible/, characters/, plot/, ledgers/, etc.) lives in seed/ and installs as skip-if-exists scaffolding."
+  },
+  "element": {
+    "description": "Files mirrored into the install target per canon ELEMENT_CONTRACT.md §7. Toolkit-shape content: skills, rules, agents install to .claude/. content/README.md is a source-repo doc and is not installed.",
+    "files": [
+      {
+        "from": "content/README.md",
+        "to": "content/README.md",
+        "policy": "opt-in",
+        "note": "Toolkit inventory; informational source-repo doc. Not installed into consumer projects."
+      },
+      {
+        "from": "content/skills/",
+        "to": ".claude/skills/",
+        "policy": "directory-mirror",
+        "note": "10 writing-craft skills: draft-scene, beat-out, voice-check, foreshadow-trace, knowledge-update, negative-space-update, scene-state, revise-scene, character-card, location-card."
+      },
+      {
+        "from": "content/rules/",
+        "to": ".claude/",
+        "policy": "directory-mirror",
+        "note": "7 writing-craft rules installed flat at .claude/ root (per domain-code precedent): canon-discipline, pov-discipline, voice-fidelity, period-fidelity, continuity-discipline, style-guide-enforcement, negative-space-discipline."
+      },
+      {
+        "from": "content/agents/",
+        "to": ".claude/agents/",
+        "policy": "directory-mirror",
+        "note": "4 writing-craft agents: continuity-checker, voice-checker, period-fidelity-checker, negative-space-tracker."
+      }
+    ]
+  },
+  "seed": {
+    "description": "One-time files copied at install only. Per canon ELEMENT_CONTRACT.md §7. Per-story working brain (bible/, characters/, plot/, voice/, ledgers/, setting/, MEMORY) — skip-if-exists, project-owned forever after install.",
+    "files": [
+      {
+        "from": "seed/CLAUDE.md.template",
+        "to": "CLAUDE.md",
+        "policy": "skip-if-exists",
+        "note": "Per-project Claude session contract, customized for writing projects (format placeholder, voice baseline, hard-rules block). Lives in install-target root; project-owned forever."
+      },
+      {
+        "from": "seed/rasa.lock.json.template",
+        "to": ".claude/rasa.lock.json",
+        "policy": "init-only-with-sha",
+        "note": "Stamped with the Element HEAD commit SHA at init time. Lockfile shape per canon Spec §6 (Connection Contract). Substitutes {{ELEMENT_NAME}}, {{ELEMENT_KIND}}, {{ELEMENT_VERSION}}, {{ELEMENT_REPO}}, {{ELEMENT_BRANCH}}, {{ELEMENT_SHA}}, {{TODAY}} placeholders via bin/init's init-only-with-sha handler."
+      },
+      {
+        "from": "seed/MEMORY.md.template",
+        "to": "MEMORY.md",
+        "policy": "skip-if-exists",
+        "note": "Persistent-memory index (cross-session); indexes memory/ files. Project-owned."
+      },
+      {
+        "from": "seed/bible/world.md.template",
+        "to": "bible/world.md",
+        "policy": "skip-if-exists",
+        "note": "World canon — setting, era, geography, rules. Skeleton template."
+      },
+      {
+        "from": "seed/bible/factions.md.template",
+        "to": "bible/factions.md",
+        "policy": "skip-if-exists",
+        "note": "Faction canon — groups, organizations, classes."
+      },
+      {
+        "from": "seed/bible/mythology.md.template",
+        "to": "bible/mythology.md",
+        "policy": "skip-if-exists",
+        "note": "Mythology canon — deep history, legends, religion, cosmology."
+      },
+      {
+        "from": "seed/bible/objects.md.template",
+        "to": "bible/objects.md",
+        "policy": "skip-if-exists",
+        "note": "Object canon — recurring objects, props with significance."
+      },
+      {
+        "from": "seed/bible/glossary.md.template",
+        "to": "bible/glossary.md",
+        "policy": "skip-if-exists",
+        "note": "Canonical spellings — names, terms, in-world vocabulary."
+      },
+      {
+        "from": "seed/characters/_template.md",
+        "to": "characters/_template.md",
+        "policy": "skip-if-exists",
+        "note": "Per-character file template. Writer copies to characters/<name>.md for each new character."
+      },
+      {
+        "from": "seed/plot/spine.md.template",
+        "to": "plot/spine.md",
+        "policy": "skip-if-exists",
+        "note": "Top-level arc — premise, central question, per-act paragraphs."
+      },
+      {
+        "from": "seed/plot/structure.md.template",
+        "to": "plot/structure.md",
+        "policy": "skip-if-exists",
+        "note": "The units (acts / chapters / episodes / etc.) with dates and structural function."
+      },
+      {
+        "from": "seed/plot/beats.md.template",
+        "to": "plot/beats.md",
+        "policy": "skip-if-exists",
+        "note": "Scene-by-scene beat sheet. /beat-out writes here; /draft-scene reads here."
+      },
+      {
+        "from": "seed/voice/style-guide.md.template",
+        "to": "voice/style-guide.md",
+        "policy": "skip-if-exists",
+        "note": "Project-wide voice and style conventions. style-guide-enforcement rule reads this."
+      },
+      {
+        "from": "seed/voice/pov.md.template",
+        "to": "voice/pov.md",
+        "policy": "skip-if-exists",
+        "note": "POV specification — camera rules. pov-discipline rule reads this."
+      },
+      {
+        "from": "seed/voice/benchmarks/_template.md",
+        "to": "voice/benchmarks/_template.md",
+        "policy": "skip-if-exists",
+        "note": "Per-character voice benchmark template. Writer copies to voice/benchmarks/<name>.md for each character."
+      },
+      {
+        "from": "seed/ledgers/timeline.md.template",
+        "to": "ledgers/timeline.md",
+        "policy": "skip-if-exists",
+        "note": "In-story chronology."
+      },
+      {
+        "from": "seed/ledgers/knowledge.md.template",
+        "to": "ledgers/knowledge.md",
+        "policy": "skip-if-exists",
+        "note": "Who knows what, when. Per secret × per character × per time matrix."
+      },
+      {
+        "from": "seed/ledgers/foreshadow.md.template",
+        "to": "ledgers/foreshadow.md",
+        "policy": "skip-if-exists",
+        "note": "Planted hints → payoffs. /foreshadow-trace writes here."
+      },
+      {
+        "from": "seed/ledgers/relationships.md.template",
+        "to": "ledgers/relationships.md",
+        "policy": "skip-if-exists",
+        "note": "Per-pair status and trajectory."
+      },
+      {
+        "from": "seed/ledgers/negative-space.md.template",
+        "to": "ledgers/negative-space.md",
+        "policy": "skip-if-exists",
+        "note": "Off-page activity log. /negative-space-update writes here."
+      },
+      {
+        "from": "seed/ledgers/scene-state.md.template",
+        "to": "ledgers/scene-state.md",
+        "policy": "skip-if-exists",
+        "note": "End-of-scene state per character. /scene-state writes here."
+      },
+      {
+        "from": "seed/ledgers/open-questions.md.template",
+        "to": "ledgers/open-questions.md",
+        "policy": "skip-if-exists",
+        "note": "Unresolved questions awaiting decision."
+      },
+      {
+        "from": "seed/ledgers/decisions.md.template",
+        "to": "ledgers/decisions.md",
+        "policy": "skip-if-exists",
+        "note": "Rulings made (so they aren't re-litigated). Promotes to bible/ when stable."
+      },
+      {
+        "from": "seed/setting/period.md.template",
+        "to": "setting/period.md",
+        "policy": "skip-if-exists",
+        "note": "Cultural / sensory anchors for the era. period-fidelity rule reads this."
+      },
+      {
+        "from": "seed/setting/locations/_template.md",
+        "to": "setting/locations/_template.md",
+        "policy": "skip-if-exists",
+        "note": "Per-location dossier template. Writer copies to setting/locations/<name>.md for each recurring location."
+      }
+    ]
+  },
+  "scaffold": {
+    "description": "Empty directories created at init. Per-project workspaces where the writer adds files as the story grows.",
+    "directories": [
+      "manuscript",
+      "notes",
+      "memory"
+    ]
+  }
+}

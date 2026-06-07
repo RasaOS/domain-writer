@@ -1,0 +1,67 @@
+# World
+
+The world's non-negotiable facts. Setting, era, geography,
+physical / social / technological / metaphysical rules. Every
+other file in `bible/` extends this.
+
+---
+
+## Era
+
+<!-- The when. Year(s), season(s), historical context. If real-world,
+     be specific (Dec 2002, not "the early aughts"). If imagined,
+     name the calendar / age / dynasty. -->
+
+## Place
+
+<!-- The where. Region, city, ecosystem. Real-world: name it. Imagined:
+     name it AND describe how it sits relative to the rest of the world.
+     Geography (mountains, water, climate). -->
+
+## Physical rules
+
+<!-- The laws of nature in this world. Real-world: skip unless this
+     story bends them. Imagined / fantasy / SF: gravity, magic,
+     technology level, what's possible, what isn't. -->
+
+## Social rules
+
+<!-- Class structure. Power. Law. Custom. Family / community
+     organization. What's normal, what's transgressive. -->
+
+## Technology level
+
+<!-- What exists. What doesn't. Real-world: skip unless this story's
+     era is granular (1995 vs 2002 differ a lot). Imagined: be
+     specific about what's invented. -->
+
+## Metaphysics / mythology baseline
+
+<!-- Anything supernatural, religious, prophetic, or in-world
+     metaphysical. The *baseline* — bible/mythology.md goes deeper
+     on legends, prophecies, deep history. Here, just the frame.
+     "Magic exists; it's tied to bloodlines." Or "The old gods are
+     real, but most don't believe in them." -->
+
+## Tone baseline
+
+<!-- The affective register of the world itself. Bleak? Glittering?
+     Folkloric? Hard-boiled? Picturesque-with-rot-underneath? This
+     informs every scene's atmospheric default. -->
+
+## What this world is NOT
+
+<!-- Negative space — rule out things that might be assumed. "No
+     mobile phones." "No central government." "No magic." "No
+     paranormal." Naming what's absent prevents drift. -->
+
+---
+
+## See also
+
+- `bible/factions.md` — the groups operating in this world
+- `bible/mythology.md` — deep history, legends, in-world religion
+- `bible/objects.md` — recurring objects with meaning
+- `bible/glossary.md` — canonical names and terms
+- `setting/period.md` — sensory + cultural anchors for the era
+- `setting/locations/` — specific places with sensory dossiers

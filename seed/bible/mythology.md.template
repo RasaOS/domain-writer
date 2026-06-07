@@ -1,0 +1,80 @@
+# Mythology
+
+Deep history, legends, prophecies, religion, cosmology. The
+stories the world tells about itself. Some of these are literally
+true (canon); some are mistaken interpretations of canon; some
+are pure folklore. Be explicit which is which.
+
+---
+
+## Cosmology
+
+<!-- The structure of reality. Origin of the world. What's
+     above / below / before / after. Gods, if any. Death and
+     afterlife, if relevant. -->
+
+## Deep history
+
+<!-- What happened before the story begins, far enough back that
+     it's myth-tier. Events that shaped the present. Founding
+     events, cataclysms, ancient orders. -->
+
+## Religion(s)
+
+<!-- What people in this world believe. Distinguish:
+     - Doctrine (what the religion teaches)
+     - Practice (how believers behave)
+     - Reality (what the writer knows to be true)
+
+     The gap between doctrine and reality is often where story
+     tension lives. -->
+
+## Prophecies / oracles
+
+<!-- Any prophetic content. Be specific:
+     - The text of the prophecy
+     - When it was made
+     - By whom
+     - Who knows about it (link to ledgers/knowledge.md)
+     - Has it been fulfilled? Is it about to be? -->
+
+## Legends
+
+<!-- Stories the world tells. Per legend:
+     - The legend itself (what people tell each other)
+     - The true version (what actually happened, or what's
+       happening, or — sometimes — there is no true version)
+     - Who tells it; who debunks it -->
+
+## Symbols and motifs
+
+<!-- Recurring iconography. What the symbol "means" inside the
+     world. (Outside-the-world thematic resonance can stay tacit;
+     in-world meaning gets written here.) -->
+
+## Magic / supernatural rules (if applicable)
+
+<!-- The rules. What can supernatural elements do, what can't they.
+     Costs. Limits. Sources. Who can wield, who can't.
+
+     Be specific. Soft rules ("magic exists but it's mysterious")
+     work fine for tone, but the prose needs to know what's
+     possible — drift here is corrosive. -->
+
+## What's true vs. what's believed
+
+<!-- A quick reckoner. Two columns: belief / canon-truth. Useful
+     to glance at when writing a scene that touches mythology. -->
+
+---
+
+## See also
+
+- `bible/world.md` — the world itself
+- `bible/factions.md` — orders, churches, schools that traffic in
+  mythology
+- `bible/objects.md` — relics, artifacts with mythological weight
+- `bible/glossary.md` — canonical names of gods, places, terms
+- `ledgers/foreshadow.md` — prophecy plants → payoffs
+- `ledgers/knowledge.md` — who knows the true version vs. the
+  legend

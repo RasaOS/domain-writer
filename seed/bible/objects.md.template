@@ -1,0 +1,64 @@
+# Objects
+
+Recurring objects with significance. Props that carry weight
+across scenes. Symbols, weapons, totems, heirlooms, technology
+items. Each one's properties, history, owner, and appearances.
+
+Not for window-dressing items. An object earns a card when it
+recurs OR when its specific details matter (a Chekhov gun, a
+distinctive heirloom, a ritual object, a piece of evidence).
+
+---
+
+## Object Template
+
+For each object, use the shape below.
+
+### <Object name>
+
+- **Canonical spelling:** <name>
+- **Type:** <e.g., weapon, relic, document, jewelry, vehicle,
+  technology, container, key>
+- **Description:** <what it looks like — size, material, color,
+  marks, wear>
+- **Properties:** <what it does, if anything beyond its mundane
+  form>
+- **Origin / history:** <where it came from, who made it, when>
+- **Current owner / location:** <who has it now, or where it is>
+- **Past owners:** <chain of custody if relevant>
+- **Symbolic weight:** <what it means in the story>
+- **Known to:** <which characters know of its existence /
+  significance; link to ledgers/knowledge.md>
+- **Appearances:** <which scenes / chapters / episodes feature
+  it>
+- **Notes:** <freeform — any rules about how it must be handled
+  in prose, any conventions of description>
+
+---
+
+<!-- Add object entries below as the story develops. Don't card
+     every item. Card objects that recur, carry symbolic weight,
+     or whose specific details (markings, owner, condition) must
+     remain consistent across scenes.
+
+     Common object archetypes:
+     - The plot device (relic, MacGuffin, evidence)
+     - The character's signature item (an heirloom, weapon,
+       garment)
+     - The recurring symbol (an object that means something
+       larger)
+     - The set-and-paid-off object (Chekhov's gun, planted
+       early, fires late)
+-->
+
+---
+
+## See also
+
+- `bible/mythology.md` — relics with deep-history weight
+- `bible/factions.md` — objects owned by specific factions
+- `characters/` — characters who own / carry / are defined by
+  specific objects
+- `ledgers/foreshadow.md` — objects planted as foreshadow →
+  payoff
+- `ledgers/knowledge.md` — who knows about each object
