@@ -146,6 +146,35 @@ for entry in manifest.get('seed', {}).get('files', []):
 PYEOF
 fi
 
+# ---------- Apply scaffold.directories[] ----------
+
+count_scaffold="$(python3 -c "import json; print(len(json.load(open('$MANIFEST')).get('scaffold', {}).get('directories', [])))")"
+
+if [[ "$count_scaffold" -eq 0 ]]; then
+  echo "  scaffold.directories[] empty — no empty dirs to create."
+else
+  echo "  Applying $count_scaffold scaffold.directories[] entries..."
+  python3 - "$MANIFEST" "$TARGET" <<'PYEOF'
+import json, os, sys
+
+manifest_path, target = sys.argv[1], sys.argv[2]
+manifest = json.load(open(manifest_path))
+
+for d in manifest.get('scaffold', {}).get('directories', []):
+    dst = os.path.join(target, d)
+    if os.path.isdir(dst):
+        print(f"    · skip (exists): {d}/")
+        continue
+    os.makedirs(dst, exist_ok=True)
+    # Empty dirs aren't tracked by git; drop a .gitkeep so the
+    # scaffold survives commit and is visible to collaborators.
+    gitkeep = os.path.join(dst, '.gitkeep')
+    if not os.path.exists(gitkeep):
+        open(gitkeep, 'w').close()
+    print(f"    · mkdir: {d}/ (+ .gitkeep)")
+PYEOF
+fi
+
 echo ""
 echo "✓ $ELEMENT_NAME @ $ELEMENT_VERSION installed into $TARGET"
 echo "  Lockfile: $TARGET/.claude/rasa.lock.json"

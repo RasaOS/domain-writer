@@ -4,6 +4,58 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.3.1 — PATCH: scaffold.directories install bug (2026-06-08)
+
+### Bug fix (surfaced by first real install — nevermere dogfood)
+
+**`bin/init` ignored `scaffold.directories[]`.** The installer
+applied `element.files[]` and `seed.files[]` but never read the
+`scaffold.directories` key, so empty working dirs declared in the
+manifest were never created. `rasa.domain.writer` is the first
+domain to populate that key (`manuscript/`, `notes/`, `memory/`);
+`domain-core` ships it empty, which is why the gap went unnoticed
+upstream.
+
+Symptom: after install, `memory/` did not exist — breaking
+`/memory-promote` (writes `memory/<topic>.md`) and weakening
+`/load-session` (reads `memory/`).
+
+Fix: `bin/init` now applies `scaffold.directories[]` — creates each
+dir if absent and drops a `.gitkeep` so the scaffold survives
+commit. Idempotent (skips dirs that already exist).
+
+**Upstream note:** the bug lives in the `domain-core` v1.0.0
+`bin/init` that every domain forks. This patch fixes it locally in
+`domain-writer`; the same fix should be promoted to `domain-core`
+(and re-absorbed by `domain-code` / `domain-legal` / `domain-health`)
+in a workspace-level pass. Flagged for orchestrator-workspace.
+
+### Dogfood findings logged for v0.4.0 (not fixed here)
+
+- `manuscript-export.sh` counts empty part-dirs (just `.gitkeep`)
+  as "units" in its summary tally — cosmetic.
+- `auto-context.sh load` counts template-placeholder `###`
+  headers as open questions in the minimal state summary — should
+  skip code-fence scaffolding.
+- Install into a pre-existing project creates `plot/spine.md` /
+  `structure.md` / `beats.md` templates alongside a project's own
+  differently-named plot files (e.g. nevermere's
+  `plot/part-1-week-spine.md`), and `ledgers/open-questions.md` /
+  `voice/style-guide.md` alongside a project's existing
+  `notes/open-questions.md` / `notes/style-guide.md` — conceptual
+  duplication. Consider an install-time "adopt existing files"
+  reconciliation step, or clearer guidance in `/onboard`.
+
+### Conformance
+
+- Canon **v1.3.0** ✓
+- `domain-core` **v1.0.0** Toolkit pattern ✓
+- `bin/check-manifest` passes ✓
+- Verified: re-install creates `memory/` + `.gitkeep`, fully
+  idempotent on existing content.
+
+---
+
 ## 0.3.0 — Canon-promotion + audit + export (2026-06-08)
 
 ### Filling the medium-leverage gaps
