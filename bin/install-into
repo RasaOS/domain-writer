@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+# bin/install-into — install rasa.domain.writer into an existing
+# writing project. Thin wrapper around bin/init that adds:
+#   - target validation
+#   - existing-Element detection (warn if a different domain is
+#     installed, or if the writer-domain is already there)
+#   - dry-run reporting
+#
+# Usage:
+#   bin/install-into <target-dir> [--dry-run] [--force]
+#
+# Examples:
+#   bin/install-into ~/ChazzCoin/nevermere
+#   bin/install-into ~/projects/my-new-novel --dry-run
+#
+# Behavior:
+#   - skip-if-exists policies in rasa.json honor the project's
+#     existing files (nothing overwritten silently)
+#   - directory-mirror policies install/refresh the toolkit
+#     (.claude/skills/, .claude/rules, .claude/agents/)
+#   - Refuses to install on top of a different domain unless
+#     --force is given.
+
+set -euo pipefail
+
+# ---------- Paths ----------
+ELEMENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# ---------- Args ----------
+DRY_RUN=0
+FORCE=0
+TARGET=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) DRY_RUN=1; shift ;;
+    --force)   FORCE=1; shift ;;
+    -h|--help)
+      head -25 "${BASH_SOURCE[0]}" | tail -n +2 | sed 's/^# //; s/^#//'
+      exit 0
+      ;;
+    -*) echo "unknown flag: $1" >&2; exit 2 ;;
+    *)
+      if [[ -z "$TARGET" ]]; then
+        TARGET="$1"
+      else
+        echo "too many positional args" >&2
+        exit 2
+      fi
+      shift
+      ;;
+  esac
+done
+
+if [[ -z "$TARGET" ]]; then
+  echo "usage: bin/install-into <target-dir> [--dry-run] [--force]" >&2
+  exit 2
+fi
+
+# Resolve to absolute path
+if [[ ! -d "$TARGET" ]]; then
+  echo "✗ target is not a directory: $TARGET" >&2
+  exit 1
+fi
+TARGET="$(cd "$TARGET" && pwd)"
+
+# ---------- Preflight ----------
+if [[ "$TARGET" == "$ELEMENT_DIR" ]]; then
+  echo "✗ Refusing to install the Element into its own folder." >&2
+  exit 1
+fi
+
+# Read this Element's identity
+MANIFEST="$ELEMENT_DIR/rasa.json"
+ELEMENT_NAME="$(python3 -c "import json; print(json.load(open('$MANIFEST'))['name'])")"
+ELEMENT_VERSION="$(python3 -c "import json; print(json.load(open('$MANIFEST'))['version'])")"
+
+# Check for existing installation
+LOCKFILE="$TARGET/.claude/rasa.lock.json"
+EXISTING_NAME=""
+EXISTING_VERSION=""
+if [[ -f "$LOCKFILE" ]]; then
+  EXISTING_NAME="$(python3 -c "import json; print(json.load(open('$LOCKFILE')).get('element',{}).get('name','(unknown)'))" 2>/dev/null || echo "(unknown)")"
+  EXISTING_VERSION="$(python3 -c "import json; print(json.load(open('$LOCKFILE')).get('element',{}).get('version','(unknown)'))" 2>/dev/null || echo "(unknown)")"
+fi
+
+# ---------- Reporting ----------
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "Install: $ELEMENT_NAME @ $ELEMENT_VERSION"
+echo "Target:  $TARGET"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+if [[ -n "$EXISTING_NAME" ]]; then
+  if [[ "$EXISTING_NAME" == "$ELEMENT_NAME" ]]; then
+    echo "ℹ  Already installed: $EXISTING_NAME @ $EXISTING_VERSION"
+    echo "   This run will refresh content/ (directory-mirror) and skip seed/ files that already exist."
+  else
+    echo "⚠  A different domain is installed: $EXISTING_NAME @ $EXISTING_VERSION"
+    if [[ "$FORCE" -ne 1 ]]; then
+      echo "   Refusing to install $ELEMENT_NAME on top. Pass --force to override." >&2
+      echo "   (Multi-domain projects are not yet a canonical pattern.)" >&2
+      exit 1
+    fi
+    echo "   --force given; proceeding (multi-domain — proceed with caution)."
+  fi
+else
+  echo "ℹ  No prior domain installed in target."
+fi
+
+echo ""
+
+# Show what bin/init would do (the actual install command)
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  echo "DRY RUN — would invoke:"
+  echo "   $ELEMENT_DIR/bin/init \"$TARGET\""
+  echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  echo ""
+  echo "Files that WOULD install (per rasa.json#element.files):"
+  python3 - "$MANIFEST" <<'PYEOF'
+import json, sys
+m = json.load(open(sys.argv[1]))
+for e in m.get('element', {}).get('files', []):
+    print(f"  [{e['policy']}] {e['from']} -> {e['to']}")
+PYEOF
+  echo ""
+  echo "Seed files that WOULD install (per rasa.json#seed.files):"
+  python3 - "$MANIFEST" <<'PYEOF'
+import json, sys
+m = json.load(open(sys.argv[1]))
+for e in m.get('seed', {}).get('files', []):
+    print(f"  [{e['policy']}] {e['from']} -> {e['to']}")
+PYEOF
+  echo ""
+  echo "Empty directories that WOULD be scaffolded:"
+  python3 - "$MANIFEST" <<'PYEOF'
+import json, sys
+m = json.load(open(sys.argv[1]))
+for d in m.get('scaffold', {}).get('directories', []):
+    print(f"  {d}/")
+PYEOF
+  echo ""
+  echo "No changes made. Run again without --dry-run to install."
+  exit 0
+fi
+
+# ---------- Run bin/init ----------
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "Installing..."
+echo ""
+
+"$ELEMENT_DIR/bin/init" "$TARGET"
+
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "✓ Install complete."
+echo ""
+echo "Next steps in the target:"
+echo "  1. cd $TARGET"
+echo "  2. Edit CLAUDE.md to fill in project basics"
+echo "  3. Edit bible/world.md, plot/spine.md, voice/style-guide.md to lock setting + arc + voice"
+echo "  4. (Optional) /auto-context on  — enable session-lifecycle hooks"
+echo "  5. /load-session  — verify the briefing renders"

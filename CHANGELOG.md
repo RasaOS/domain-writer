@@ -4,6 +4,85 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.2.0 — Session lifecycle + automation (2026-06-08)
+
+### Daily-use additions
+
+The v0.1.0 ship was structural — rules, gates, ledgers — but had
+no support for the actual session lifecycle Claude works in.
+v0.2.0 fills that gap so the kit is useful in real drafting, not
+just complete in theory.
+
+### `content/skills/` — 6 new skills
+
+- **`load-session/`** — Bootstrap a session by loading MEMORY,
+  recent ledger entries, the next unfinished beat, and the most
+  recent manuscript file. Produces a structured session-start
+  briefing. **The missing piece in v0.1.0.**
+- **`save-session/`** — Closing bookend. Writes SAVED.md at
+  project root capturing what was worked on, what's open, and
+  what the next session should start with.
+- **`validate-benchmark/`** — Lock a passage as the gold-standard
+  voice benchmark for a character. Without this, `/voice-check`
+  and `voice-checker` had no real reference to fire against.
+- **`where-am-i/`** — Project-wide status briefing. Word count,
+  scenes drafted vs. planned, ledger freshness, voice-benchmark
+  coverage, foreshadow chain health. Color-coded health flags.
+- **`brainstorm/`** — Exploratory mode. Rules-gates OFF so the
+  conversation can range. End-of-session promotion prompt to
+  capture surfaced beats, questions, decisions into the right
+  ledgers.
+- **`auto-context/`** — Toggle SessionStart + SessionEnd hooks.
+  Includes `auto-context.sh` (Python-backed JSON manipulation
+  of `.claude/settings.local.json`; pure-stdlib, idempotent).
+  Per-user, gitignored.
+
+### `bin/` — 1 new script
+
+- **`bin/install-into <target-dir>`** — Thin wrapper around
+  `bin/init` that adds target validation, existing-Element
+  detection (warns / refuses if a different domain is already
+  installed), and `--dry-run` reporting. The canonical path for
+  installing the writing domain into an existing project (e.g.,
+  retrofitting `nevermere`).
+
+### `capabilities[]` additions
+
+- `writing.session-lifecycle`
+- `writing.brainstorm`
+- `writing.benchmark-validation`
+- `writing.project-status`
+- `writing.install-into-existing`
+
+### Behavior notes
+
+- All v0.1.0 skills, rules, agents, and seed templates unchanged.
+- `auto-context` hooks emit context at SessionStart (not full
+  load — that's still `/load-session`'s job) and write SAVED.md
+  at SessionEnd (best-effort, pure script).
+- `install-into` honors `skip-if-exists` for seed files, so
+  retrofitting an existing project (e.g., `nevermere` with its
+  existing `bible/`, `characters/`, `plot/`) doesn't overwrite
+  the writer's content.
+
+### Conformance
+
+- Canon **v1.3.0** ✓
+- `domain-core` **v1.0.0** Toolkit pattern ✓
+- `bin/check-manifest` passes ✓
+
+### Open follow-ups (v0.3.0 candidates)
+
+- `/find` — canon-aware search across bible / characters / manuscript
+- `/promote` — open-question → decision → canon chain
+- `/audit-continuity` — full-manuscript continuity pass
+- `/memory-promote` — capture stabilized observations to `memory/`
+- `/manuscript-export` — concatenate scenes to a single readable file
+- Additional SessionStart hook richness (full ledger summary, not
+  just minimal state) once the format proves itself in real use
+
+---
+
 ## 0.1.0 — INITIAL (2026-06-07)
 
 ### First ship of the writing-domain toolkit
