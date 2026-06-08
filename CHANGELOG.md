@@ -4,6 +4,81 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.3.0 — Canon-promotion + audit + export (2026-06-08)
+
+### Filling the medium-leverage gaps
+
+v0.2.0 closed the session-lifecycle hole. v0.3.0 fills the
+medium-leverage gaps surfaced during the v0.2.0 design: canon
+search, promotion chain, continuity audit at scale, memory
+capture, and readable export.
+
+### `content/skills/` — 5 new skills
+
+- **`find/`** — Canon-aware search across bible / characters /
+  plot / voice / ledgers / manuscript. Results grouped by
+  category; cross-checks glossary; suggests canonical spelling
+  on near-misses.
+- **`promote/`** — Walk the canon-promotion chain:
+  open-question → decision → canon. One step per invocation;
+  cross-reference surfacing; preserves history at every stage.
+- **`audit-continuity/`** — Run the `continuity-checker` agent
+  across the manuscript (or an arc) with shared ledger load.
+  Aggregate per-dimension verdicts, surface cross-scene
+  patterns, prioritize fixes. Saves report to
+  `notes/audit-continuity-<date>.md`.
+- **`memory-promote/`** — Capture stabilized observations,
+  craft patterns, methodological agreements to `memory/` and
+  index in `MEMORY.md`. The layer between session-ephemeral and
+  project-canon.
+- **`manuscript-export/`** — Concatenate scenes (in structure
+  order) into a single readable file. Format `.md` / `.txt`,
+  delegates to `docx` / `pdf` skills for those formats. Includes
+  the helper script `manuscript-export.sh` for deterministic
+  concatenation.
+
+### `capabilities[]` additions
+
+- `writing.canon-search`
+- `writing.canon-promotion`
+- `writing.continuity-audit`
+- `writing.memory-promotion`
+- `writing.manuscript-export`
+
+### Behavior notes
+
+- All v0.1.0 + v0.2.0 skills / rules / agents / seed templates
+  unchanged.
+- `/find` is grep-with-grouping, not a search index — fast on
+  small/medium projects, may want a real index for very large
+  manuscripts (deferred).
+- `/audit-continuity` shares a single ledger load across all
+  per-scene audits so the audit references a consistent state.
+- `/manuscript-export`'s helper script honors `plot/structure.md`
+  ordering; falls back to directory + filename alphabetical
+  when structure is silent.
+
+### Conformance
+
+- Canon **v1.3.0** ✓
+- `domain-core` **v1.0.0** Toolkit pattern ✓
+- `bin/check-manifest` passes ✓
+
+### Open follow-ups (v0.4.0 candidates)
+
+- `/scene-opener` / `/cliffhanger` — workshop the most-rewritten
+  ~200 words of any scene (opening and closing)
+- `/onboard` — guided first-30-minutes after install (interactive
+  tour through filling in bible, plot, voice basics)
+- Hooks v2 — richer SessionStart context (full ledger summary,
+  not just minimal state) once the v0.2.0 minimal version proves
+  itself
+- `/dialogue-spar` — generate dialogue exchanges in a character's
+  voice for craft sparring (separate from drafting)
+- Symbology ledger (only if first real use confirms the need)
+
+---
+
 ## 0.2.0 — Session lifecycle + automation (2026-06-08)
 
 ### Daily-use additions
