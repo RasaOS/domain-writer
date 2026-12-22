@@ -29,10 +29,10 @@ the skills that call it (`/revise-scene`, `/voice-check`, `/audit-continuity`).
 | `engine/prose_stats.py` | the literary-review numbers: sentence lengths, openers, dialogue share, adverbs, filters, hedges, repeats; `-l` lists the longest sentences; files as arguments, `--json` | no story fact (does not load the config) |
 | `engine/grammar.py` | objective errors as `file:line: code`: doubled words, spacing, quote balance and style, a/an, lowercase after a stop, misspellings; files as arguments, `--json` | no story fact (does not load the config) |
 | `engine/style.py` | measures chapters against a narrator style (`<styles_dir>/<id>.json`: row kinds, targets, inheritance); `check`, `brief`, `list`, `split`; files as arguments, `--style NAME`, `--json` | the writer config (`styles_dir`, `books`) and the style files; schema in `references/style.schema.json` |
+| `engine/build.py` | the designed reader PDF of one book: cover, half title, frontispiece, title page (label, title, subtitle, imprint from the tag), notice, contents, parts, chapters or episodes, plates, gallery; `<book> <out.pdf>`, `--html-only`, `--text-only`, `--json`; pandoc then headless Chrome | books (subtitle, parts, notice, drop_scene_headers, episodes), `pdf.css`, `pdf.imprint`, `pdf.size_cap_mb`, `pdf.work_dir`, `pdf.chrome`, the manifest `pdf.manifests[id]` (PLATES, GALLERY, GALLERY_TITLE, COVER) |
 
-All modules exit 0 ok, 1 findings or operational error, 2 usage, 3 refused. Modules
-that move in next (each one lands with its parity test against the tool it replaces):
-`wip`, `build`.
+All modules exit 0 ok, 1 findings or operational error, 2 usage, 3 refused. One module
+still to move in (with its parity test against the tool it replaces): `wip`.
 
 **Functions.** The `writer-*` functions in `content/functions/` (`writer-count`,
 `writer-checks`, `writer-passlog`, `writer-frozen-check`; installed at

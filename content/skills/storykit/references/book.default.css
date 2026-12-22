@@ -1,0 +1,61 @@
+@page { size: 6in 9in; margin: 0.8in 0.7in 0.85in 0.7in;
+  @bottom-center { content: counter(page); font-family: "Hoefler Text", Georgia, serif; font-size: 8.5pt; color:#444; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+@page front { @bottom-center { content: none; } }
+html, body { margin:0; padding:0; }
+body { font-family: "Hoefler Text", Georgia, serif; font-size: 10.6pt; line-height: 1.47; color:#161412; text-rendering: optimizeLegibility; font-kerning: normal; }
+header#title-block-header { display:none; }
+section.cover { page: cover; break-after: page; width:6in; height:9in; overflow:hidden; }
+section.cover img { width:6in; height:9in; object-fit: cover; display:block; }
+section.half, section.title, section.notice, section.toc { page: front; break-after: page; text-align:center; }
+section.half { padding-top: 3.2in; }
+.series { font-family: "Didot", "Bodoni 72", serif; font-size: 13pt; letter-spacing: .42em; text-transform: uppercase; color:#333; margin:0; }
+section.title { padding-top: 1.9in; }
+section.title .booknum { font-family: "Hoefler Text"; font-variant: small-caps; letter-spacing:.2em; font-size: 11pt; margin: 1.1in 0 .25in; color:#444; }
+section.title h1 { font-family: "Didot", "Bodoni 72", serif; font-weight: normal; font-size: 30pt; line-height:1.1; margin:0 .2in; letter-spacing:.02em; }
+section.title .rule { font-size: 16pt; margin: .35in 0; color:#7a2a2a; }
+section.title .sub { font-style: italic; font-size: 12pt; margin:0 .4in; }
+section.title .imprint { position: absolute; bottom: .9in; left:0; right:0; font-variant: small-caps; letter-spacing:.15em; font-size: 9pt; color:#555; }
+section.notice { text-align:left; padding-top: 5.2in; font-size: 8.8pt; line-height:1.4; color:#333; }
+section.notice p { margin: 0 0 .5em; }
+section.toc { text-align:left; padding-top: .6in; }
+section.toc .chnum { text-align:center; margin-bottom:.35in; }
+.tpart { font-variant: small-caps; letter-spacing:.14em; margin: .32in 0 .08in; font-size: 10.5pt; }
+.tch { margin: 0 0 .06in 1.2em; text-indent:-1.2em; font-size: 10pt; }
+.tch span { font-variant: small-caps; letter-spacing:.06em; }
+section.part { break-before: right; break-after: page; text-align:center; padding-top: 3in; }
+.partnum { font-variant: small-caps; letter-spacing:.3em; font-size: 12pt; margin:0 0 .25in; color:#444; }
+section.part h1 { font-family: "Didot", "Bodoni 72", serif; font-weight: normal; font-size: 24pt; margin:0; }
+section.chapter { break-before: page; }
+.chnum { text-align:center; font-variant: small-caps; letter-spacing:.3em; font-size: 10.5pt; color:#444; margin: 1.3in 0 .12in; }
+h2 { font-family: "Didot", "Bodoni 72", serif; font-weight: normal; font-size: 20pt; text-align:center; margin: 0 0 .55in; line-height:1.15; }
+h2.date { font-size: 15pt; }
+.text p { margin:0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans:2; widows:2; }
+.text p + p, .text div.first + p { text-indent: 1.35em; }
+.text div.first p { text-indent:0; }
+.text p.orn, .text p.scene, .text p.sub { text-indent:0; text-align:center; }
+.text p.orn { margin: .9em 0; font-size: 12pt; letter-spacing:.3em; color:#555; }
+.text p.orn + p, .text p.scene + p, .text p.sub + p, .text h2 + p { text-indent:0; }
+.text p.scene { font-variant: small-caps; letter-spacing:.2em; font-size: 10pt; margin: 1.4em 0 .7em; color:#333; }
+.text p.sub { font-style: italic; margin: 1.1em 0 .5em; }
+.text .first > p:first-child::first-letter { float:left; font-family: "Didot", "Bodoni 72", serif; font-size: 3.35em; line-height: .78; padding: .06em .07em 0 0; color:#2a2a2a; }
+.text p strong { font-weight: normal; font-variant: small-caps; letter-spacing:.08em; }
+em { font-style: italic; }
+
+/* Plates: photographs placed into the book */
+section.plate { page: front; break-before: page; break-after: page; text-align:center; padding-top: 0.4in; height: 7.3in; box-sizing: border-box; overflow: hidden; }
+section.plate .print { display:inline-block; background:#fbfaf7; padding: 11px 11px 15px 11px; box-shadow: 0 1.5px 2px rgba(0,0,0,.18), 0 8px 22px rgba(0,0,0,.22); border: 0.5px solid #e4e0d6; max-width: 4.35in; }
+section.plate .print img { display:block; width:100%; max-height: 5.6in; object-fit: contain; }
+section.plate .platecap { font-style: italic; font-size: 9.2pt; color:#3a3733; margin: .32in .55in 0; line-height:1.35; }
+section.plate .platenum { font-style: normal; font-variant: small-caps; letter-spacing:.14em; font-size: 8pt; color:#777; display:block; margin-bottom:.05in; }
+
+/* Back matter gallery: the people and the places (2026-12-20) */
+section.gallery { page: front; break-before: page; break-after: page; text-align:center; padding-top:.05in; }
+section.gallery .grid { display:grid; grid-template-columns: 1fr 1fr; column-gap:.3in; row-gap:.2in; margin-top:.12in; }
+section.gallery .chnum { margin-top:0; }
+section.gallery figure { margin:0; break-inside:avoid; }
+section.gallery .print { display:block; background:#fbfaf7; padding:7px 7px 9px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 5px 14px rgba(0,0,0,.2); border:.5px solid #e4e0d6; box-sizing:border-box; }
+section.gallery.people .print img { display:block; width:100%; height:2.15in; object-fit:cover; }
+section.gallery.places .print img { display:block; width:100%; height:1.15in; object-fit:cover; }
+section.gallery figcaption { font-size:8.4pt; font-style:italic; color:#3a3733; line-height:1.3; margin-top:.08in; padding:0 .04in; }
+section.gallery .gname { display:block; font-style:normal; font-variant:small-caps; letter-spacing:.1em; font-size:8.6pt; color:#444; margin-bottom:.02in; }

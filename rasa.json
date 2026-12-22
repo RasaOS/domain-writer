@@ -103,6 +103,12 @@
         "note": "the tighten flow (registered by rasa new flow)."
       },
       {
+        "from": "content/crew/",
+        "to": ".claude/crew/",
+        "policy": "directory-mirror",
+        "note": "crew cards: members/ and leads/ (galt finds cards in the brain at .claude/crew/)."
+      },
+      {
         "from": "content/functions/",
         "to": ".rasa/functions/domain-writer/",
         "policy": "directory-mirror",

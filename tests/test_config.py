@@ -164,9 +164,16 @@ class SeedTests(unittest.TestCase):
     def test_seed_has_exactly_the_schema_keys(self):
         with open(SEED, encoding="utf-8") as f:
             seed = json.load(f)
-        self.assertEqual(set(seed), set(config.TOP))
+        self.assertEqual(set(seed), set(config.TOP) | set(config.TOP_OPTIONAL))
         self.assertEqual(set(seed["pdf"]), set(config.PDF))
         self.assertEqual(set(seed["books"][0]), set(config.BOOK_REQUIRED))
+
+    def test_rulings_is_optional(self):
+        cfg = config.load(FIXTURE)  # the fixture config has no rulings key
+        self.assertIsNone(cfg.rulings)
+        self.assertNotIn("rulings", cfg.to_dict())
+        with open(SEED, encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["rulings"], "ledgers/decisions.md")
 
     def test_seed_is_refused_until_filled(self):
         with open(SEED, encoding="utf-8") as f:

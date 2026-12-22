@@ -9,7 +9,9 @@
       "label": "Book One",
       "title": "TODO the title",
       "narrator": "TODO the narrator's character id",
-      "folders": ["manuscript/book-1"]
+      "folders": [
+        "manuscript/book-1"
+      ]
     }
   ],
   "tag_pattern": "{short}-draft-{major}.{minor}",
@@ -19,6 +21,7 @@
   "frozen_dir": "notes/frozen",
   "period_file": "setting/period.md",
   "style_guide": "voice/style-guide.md",
+  "rulings": "ledgers/decisions.md",
   "pdf": {
     "css": "TODO the stylesheet the PDF build uses",
     "manifests": {},

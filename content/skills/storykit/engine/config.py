@@ -4,8 +4,8 @@
 Finds and validates the project-owned writer config, `.rasa/local/writer.json`: the one place a story's values live.
 The series name, the manuscript root, the chapter filename pattern, the books (id, short name, label, title,
 narrator, folders), the tag pattern, and the paths the checks read (styles, versioning, frozen sets, the period
-file, the style guide, the rulings record, the PDF css and manifests). Every engine module takes its story facts from here, never from
-code. Python because the file is JSON and the loader walks the tree (script-rules.md "Shape").
+file, the style guide, the rulings record, the PDF css and manifests, and what the PDF build prints: each book's subtitle, parts,
+notice and episode grouping, the imprint line). Every engine module takes its story facts from here, never from code. Python because the file is JSON and the loader walks the tree (script-rules.md "Shape").
 
 From a skill or a function:
     from engine import config
@@ -52,8 +52,31 @@ TOP_OPTIONAL = {
     "rulings": str,  # the project's rulings record (a path, relative to the root or absolute); audit-book and apply-findings read it
 }
 BOOK_REQUIRED = {"id": str, "short": str, "label": str, "title": str, "narrator": str, "folders": list}
-BOOK_OPTIONAL = {"part_prefix": str, "drop_scene_headers": bool, "aliases": list}
+BOOK_OPTIONAL = {
+    "part_prefix": str,
+    "drop_scene_headers": bool,  # the build turns every `## ` header into a section ornament (a journal has days, not scenes)
+    "aliases": list,
+    "subtitle": str,  # the title page's line under the title
+    "parts": list,  # [[key, label, title], ...]: key = a folder of the book (each folder a part) or a chapter number; title may be ""
+    "notice": str,  # the notice page's HTML; {title}, {series}, {label} and {label_lower} are filled in
+    "episodes": dict,  # chapters grouped from several files by a filename pattern (see EPISODES)
+}
+# books[].episodes: the chapter unit is an episode made of every consecutive file whose name carries the same match.
+EPISODES = {
+    "day_pattern": str,  # regex with one group, matched against the filename; its match is the day
+    "date": str,  # an ISO date with {day} for the match, e.g. "2002-12-{day}"; the episode's title is that date
+    "date_format": str,  # strftime format for the title (default "%A, %B %-d, %Y")
+    "join_previous": list,  # matches whose files join the episode before them (strings)
+    "titles": dict,  # episode number (string) -> a title that replaces the date
+    "unit": str,  # the word before the number ("Episode" -> "Episode One"); default none
+}
+EPISODES_REQUIRED = {"day_pattern": str, "date": str}
 PDF = {"css": str, "manifests": dict, "size_cap_mb": (int, float)}
+PDF_OPTIONAL = {
+    "imprint": str,  # the title page's bottom line; {version} and {built} are filled in (default "{version} · {built}")
+    "work_dir": str,  # where the build keeps its intermediates (markdown, html, thumbnails, the cover jpeg); default .rasa/local/build
+    "chrome": str,  # the headless browser that prints the PDF; default the macOS Google Chrome
+}
 
 
 class ConfigError(Exception):
@@ -104,7 +127,8 @@ def _find_todo(v, where=""):
 
 
 class Book:
-    __slots__ = ("id", "short", "label", "title", "narrator", "folders", "part_prefix", "drop_scene_headers", "aliases")
+    __slots__ = ("id", "short", "label", "title", "narrator", "folders", "part_prefix", "drop_scene_headers", "aliases",
+                 "subtitle", "parts", "notice", "episodes")
 
     def __init__(self, d):
         self.id = d["id"]
@@ -116,6 +140,10 @@ class Book:
         self.part_prefix = d.get("part_prefix")
         self.drop_scene_headers = bool(d.get("drop_scene_headers", False))
         self.aliases = list(d.get("aliases", []))
+        self.subtitle = d.get("subtitle")
+        self.parts = [list(p) for p in d.get("parts", [])]
+        self.notice = d.get("notice")
+        self.episodes = dict(d["episodes"]) if d.get("episodes") else None
 
     def names(self):
         return [self.id, self.short, *self.aliases]
@@ -128,6 +156,14 @@ class Book:
             d["drop_scene_headers"] = True
         if self.aliases:
             d["aliases"] = self.aliases
+        if self.subtitle is not None:
+            d["subtitle"] = self.subtitle
+        if self.parts:
+            d["parts"] = self.parts
+        if self.notice is not None:
+            d["notice"] = self.notice
+        if self.episodes is not None:
+            d["episodes"] = self.episodes
         return d
 
     def __repr__(self):
@@ -155,6 +191,9 @@ class Config:
         self.css = self.pdf["css"]
         self.manifests = dict(self.pdf["manifests"])
         self.size_cap_mb = self.pdf["size_cap_mb"]
+        self.imprint = self.pdf.get("imprint", "{version} · {built}")
+        self.work_dir = self.pdf.get("work_dir", os.path.join(".rasa", "local", "build"))
+        self.chrome = self.pdf.get("chrome")
         self._by_name = {n: b for b in self.books for n in b.names()}
         esc = re.escape(self.tag_pattern)
         for f, g in (("{short}", r"(?P<short>[a-z0-9]+)"), ("{major}", r"(?P<major>\d+)"), ("{minor}", r"(?P<minor>\d+)")):
@@ -217,7 +256,8 @@ class Config:
             "period_file": self.period_file,
             "style_guide": self.style_guide,
             **({"rulings": self.rulings} if self.rulings is not None else {}),
-            "pdf": {"css": self.css, "manifests": self.manifests, "size_cap_mb": self.size_cap_mb},
+            "pdf": {"css": self.css, "manifests": self.manifests, "size_cap_mb": self.size_cap_mb,
+                    **{k: self.pdf[k] for k in PDF_OPTIONAL if k in self.pdf}},
         }
 
 
@@ -249,11 +289,30 @@ def validate(data, root="", path=CONFIG_REL):
                 raise ConfigError(f'writer config {path}: key "{where}{k}" must be a list of strings')
         if not b["folders"]:
             raise ConfigError(f'writer config {path}: key "{where}folders" is empty')
+        for j, part in enumerate(b.get("parts", [])):
+            pw = f"{where}parts[{j}]"
+            if not (isinstance(part, list) and len(part) == 3 and isinstance(part[1], str) and isinstance(part[2], str)):
+                raise ConfigError(f'writer config {path}: key "{pw}" must be [key, label, title]')
+            if isinstance(part[0], str):
+                if part[0] not in b["folders"]:
+                    raise ConfigError(f'writer config {path}: key "{pw}" names a folder not in "{where}folders": {part[0]}')
+            elif not (isinstance(part[0], int) and not isinstance(part[0], bool) and part[0] >= 1):
+                raise ConfigError(f'writer config {path}: key "{pw}" key must be a folder of the book or a chapter number from 1')
+        if "episodes" in b:
+            _check_keys(b["episodes"], EPISODES_REQUIRED, {k: v for k, v in EPISODES.items() if k not in EPISODES_REQUIRED},
+                        where + "episodes.", path)
+            try:
+                if re.compile(b["episodes"]["day_pattern"]).groups != 1:
+                    raise ConfigError(f'writer config {path}: key "{where}episodes.day_pattern" needs exactly one group')
+            except re.error as e:
+                raise ConfigError(f'writer config {path}: key "{where}episodes.day_pattern" is not a regular expression ({e})')
+            if "{day}" not in b["episodes"]["date"]:
+                raise ConfigError(f'writer config {path}: key "{where}episodes.date" must contain {{day}}')
         for n in dict.fromkeys([b["id"], b["short"], *b.get("aliases", [])]):  # id == short is one name
             if n in seen:
                 raise ConfigError(f'writer config {path}: book name "{n}" is used by books[{seen[n]}] and books[{i}]')
             seen[n] = i
-    _check_keys(data["pdf"], PDF, {}, "pdf.", path)
+    _check_keys(data["pdf"], PDF, PDF_OPTIONAL, "pdf.", path)
     ids = {b["id"] for b in data["books"]}
     for k, v in data["pdf"]["manifests"].items():
         if k not in ids:
