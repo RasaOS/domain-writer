@@ -304,3 +304,5 @@ Adopts the **Toolkit shape pattern** (same as `rasa.domain.code`).
 - Format-specific helpers (TV-bible artifacts, screenplay formatting
   hooks, comic-script panels) are out-of-scope here — proposed as
   separate Elements (`rasa.domain.tv-writer`, etc.) if they earn it.
+
+- `continuity-sheet` stamp: location `ledgers/continuity/*.md` (was `ledgers/episodes/*.md`, which claimed a project's pre-stamp sheets and failed `rasa check` on install).
