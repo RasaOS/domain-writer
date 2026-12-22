@@ -1,0 +1,15 @@
+{
+ "id": "ann",
+ "narrator": "Ann",
+ "book": "a",
+ "inherits": "bo",
+ "drop": ["\"That is\" opener"],
+ "rows": [
+  {"name": "mean sentence", "target": {"min": 10, "max": 30}},
+  {"name": "quotation marks", "target": null},
+  {"name": "the brother on the page", "kind": "count", "pattern": "\\bbrother\\b", "when": "\\bporch\\b", "scope": "book", "target": {"min": 1}},
+  {"name": "Ann outside the opening paragraph", "kind": "position", "pattern": "\\bAnn\\b", "target": {"max": 0}}
+ ],
+ "list": {"long": 20, "short": 4, "shapes": ["the way", "the sort of"], "word": "lamp"},
+ "split": {"over": 15, "subjects": "(the|she|nobody|he)", "min_semicolon": 3, "min_and_left": 5, "min_and_right": 4}
+}

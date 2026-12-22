@@ -76,7 +76,7 @@
         "from": "content/skills/",
         "to": ".claude/skills/",
         "policy": "directory-mirror",
-        "note": "21 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, storykit, validate-benchmark, voice-check, where-am-i. storykit is the engine: Python modules the other skills and the writer-* functions call."
+        "note": "22 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, literary-review, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, storykit, validate-benchmark, voice-check, where-am-i. storykit is the engine: Python modules the other skills and the writer-* functions call."
       },
       {
         "from": "content/rules/",

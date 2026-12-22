@@ -1,0 +1,84 @@
+{
+  "shapes": [
+    {
+      "name": "the way",
+      "regex": "\\bthe way\\b",
+      "cap": 0.6
+    },
+    {
+      "name": "That is / That was opener",
+      "regex": "(?m)(^|[.;!?] )(That is|That was)\\b",
+      "cap": 0.5
+    },
+    {
+      "name": "the thing",
+      "regex": "\\bthe thing\\b",
+      "cap": 0.4
+    },
+    {
+      "name": "and I did/do not",
+      "regex": "\\band I (did|do) not\\b",
+      "cap": 0.5
+    },
+    {
+      "name": "which is/was",
+      "regex": "\\bwhich (is|was)\\b",
+      "cap": 0.4
+    },
+    {
+      "name": "a man/woman who|with",
+      "regex": "\\ba (man|woman|boy|girl) (who|with)\\b",
+      "cap": 0.3
+    },
+    {
+      "name": "the only",
+      "regex": "\\bthe only\\b",
+      "cap": 0.4
+    },
+    {
+      "name": "I know now/that | Now I know",
+      "regex": "\\bI know (now|that)\\b|\\bNow I know\\b",
+      "cap": 0.15
+    },
+    {
+      "name": "There is/was the (opener)",
+      "regex": "(?m)(^|[.;!?] )There (is|was) the\\b",
+      "cap": 0.3
+    },
+    {
+      "name": "the one <noun> (piece/part/habit/person/place...)",
+      "regex": "\\bthe one (piece|part|habit|person|place|lie|slip|word|time|day|night|room|hand|thing|wrong)\\b",
+      "cap": 0.3
+    },
+    {
+      "name": "like a/an ... (comparison)",
+      "regex": "\\blike (a|an|the)\\b",
+      "cap": 1.5
+    },
+    {
+      "name": "as if",
+      "regex": "\\bas if\\b",
+      "cap": 0.3
+    },
+    {
+      "name": "I think",
+      "regex": "\\bI think\\b",
+      "cap": 0.3
+    },
+    {
+      "name": "the kind of",
+      "regex": "\\bthe kind of\\b",
+      "cap": 0.1
+    },
+    {
+      "name": "which is to say",
+      "regex": "\\bwhich is to say\\b",
+      "cap": 0.05
+    },
+    {
+      "name": "and stopped/stayed/said nothing.",
+      "regex": "\\b(and stopped|and stayed|said nothing)\\.",
+      "cap": 0.1
+    }
+  ]
+}

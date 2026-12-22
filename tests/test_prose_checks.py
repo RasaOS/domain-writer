@@ -52,7 +52,7 @@ class ShapesTests(unittest.TestCase):
             shutil.copytree(FIXTURE, os.path.join(d, "story"))
             root = os.path.join(d, "story")
             cfg = config.load(root)
-            os.makedirs(cfg.abspath(cfg.styles_dir))
+            os.makedirs(cfg.abspath(cfg.styles_dir), exist_ok=True)
             with open(cfg.abspath(os.path.join(cfg.styles_dir, shapes.OVERRIDE_NAME)), "w", encoding="utf-8") as f:
                 json.dump({"shapes": [{"name": "the way", "regex": r"\bthe way\b", "cap": 9.0},
                                       {"name": "the sort of", "regex": r"\bthe sort of\b", "cap": 0.1},

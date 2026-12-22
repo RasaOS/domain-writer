@@ -1,0 +1,20 @@
+{
+ "id": "bo",
+ "narrator": "Bo",
+ "book": "b",
+ "note": "The fixture base style: a row of each kind that a two-paragraph chapter can exercise.",
+ "rows": [
+  {"name": "words", "kind": "words", "target": null},
+  {"name": "mean sentence", "kind": "mean_sentence", "target": {"max": 12}},
+  {"name": "long sentences", "kind": "long_sentences", "min_words": 20, "target": {"max": 0}},
+  {"name": "\"He\" openers %", "kind": "opener_pct", "pattern": "He\\b", "target": {"max": 30}},
+  {"name": "three \"He\" in a row", "kind": "opener_run", "pattern": "He\\b", "run": 3, "target": {"max": 0}},
+  {"name": "\"That is\" opener", "kind": "sentence_match", "pattern": "That is\\b", "target": {"max": 0}},
+  {"name": "the lamp", "kind": "count", "pattern": "\\blamp\\b", "target": {"min": 1}},
+  {"name": "\"and\" per 1k", "kind": "rate", "pattern": "\\band\\b", "target": {"max": 10}},
+  {"name": "general-present closers per 1k", "kind": "para_final_rate", "has": "\\b(is|are)\\b", "has_not": ["\\b(I|he|she)\\b"], "target": {"max": 50}},
+  {"name": "sections opening on a time", "kind": "sections_open_on", "pattern": "\\b(six|morning|night)\\b", "flags": "i", "target": null},
+  {"name": "quotation marks", "kind": "count", "pattern": "[\"“”]", "target": {"max": 0}},
+  {"name": "by hand", "kind": "by_hand", "target": null}
+ ]
+}
