@@ -28,10 +28,18 @@ the skills that call it (`/revise-scene`, `/voice-check`, `/audit-continuity`).
 | `engine/shapes.py` | recurring constructions per 1k prose words against caps; caps are data in `references/shapes.default.json`, a project override at `<styles_dir>/shapes.json` merged by name, `--caps FILE` for one file; files as arguments, `--json` | `styles_dir` (the override) |
 | `engine/prose_stats.py` | the literary-review numbers: sentence lengths, openers, dialogue share, adverbs, filters, hedges, repeats; `-l` lists the longest sentences; files as arguments, `--json` | no story fact (does not load the config) |
 | `engine/grammar.py` | objective errors as `file:line: code`: doubled words, spacing, quote balance and style, a/an, lowercase after a stop, misspellings; files as arguments, `--json` | no story fact (does not load the config) |
+| `engine/style.py` | measures chapters against a narrator style (`<styles_dir>/<id>.json`: row kinds, targets, inheritance); `check`, `brief`, `list`, `split`; files as arguments, `--style NAME`, `--json` | the writer config (`styles_dir`, `books`) and the style files; schema in `references/style.schema.json` |
 
 All modules exit 0 ok, 1 findings or operational error, 2 usage, 3 refused. Modules
 that move in next (each one lands with its parity test against the tool it replaces):
-`style`, `wip`, `build`.
+`wip`, `build`.
+
+**Functions.** The `writer-*` functions in `content/functions/` (`writer-count`,
+`writer-checks`, `writer-passlog`, `writer-frozen-check`; installed at
+`.rasa/functions/domain-writer/`) are thin Python runs that call these modules with
+the project root as cwd. Each finds the engine at `.claude/skills/storykit`, else the
+Element's `content/skills/storykit`, else the pinned clone. None gates a commit, none
+is hooked (a shared crew worktree must not fail a commit on another member's prose).
 
 ## Behavior contract
 

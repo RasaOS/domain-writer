@@ -4,7 +4,7 @@
 Finds and validates the project-owned writer config, `.rasa/local/writer.json`: the one place a story's values live.
 The series name, the manuscript root, the chapter filename pattern, the books (id, short name, label, title,
 narrator, folders), the tag pattern, and the paths the checks read (styles, versioning, frozen sets, the period
-file, the style guide, the PDF css and manifests). Every engine module takes its story facts from here, never from
+file, the style guide, the rulings record, the PDF css and manifests). Every engine module takes its story facts from here, never from
 code. Python because the file is JSON and the loader walks the tree (script-rules.md "Shape").
 
 From a skill or a function:
@@ -46,6 +46,10 @@ TOP = {
     "period_file": str,
     "style_guide": str,
     "pdf": dict,
+}
+# Optional top-level keys: present in the seed, allowed to be absent.
+TOP_OPTIONAL = {
+    "rulings": str,  # the project's rulings record (a path, relative to the root or absolute); audit-book and apply-findings read it
 }
 BOOK_REQUIRED = {"id": str, "short": str, "label": str, "title": str, "narrator": str, "folders": list}
 BOOK_OPTIONAL = {"part_prefix": str, "drop_scene_headers": bool, "aliases": list}
@@ -146,6 +150,7 @@ class Config:
         self.frozen_dir = data["frozen_dir"]
         self.period_file = data["period_file"]
         self.style_guide = data["style_guide"]
+        self.rulings = data.get("rulings")
         self.pdf = data["pdf"]
         self.css = self.pdf["css"]
         self.manifests = dict(self.pdf["manifests"])
@@ -211,6 +216,7 @@ class Config:
             "frozen_dir": self.frozen_dir,
             "period_file": self.period_file,
             "style_guide": self.style_guide,
+            **({"rulings": self.rulings} if self.rulings is not None else {}),
             "pdf": {"css": self.css, "manifests": self.manifests, "size_cap_mb": self.size_cap_mb},
         }
 
@@ -219,7 +225,7 @@ def validate(data, root="", path=CONFIG_REL):
     """A Config from parsed JSON; ConfigError naming the first missing, unknown, mistyped or TODO key."""
     if not isinstance(data, dict):
         raise ConfigError(f"writer config {path}: the top level must be an object")
-    _check_keys(data, TOP, {}, "", path)
+    _check_keys(data, TOP, TOP_OPTIONAL, "", path)
     todo = _find_todo(data)
     if todo:
         raise ConfigError(f'writer config {path}: key "{todo}" is still TODO — fill it')

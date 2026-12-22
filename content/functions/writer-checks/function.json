@@ -1,0 +1,25 @@
+{
+  "name": "writer-checks",
+  "description": "The sentence-shape caps, the grammar sweep and the narrator style rows on a list of manuscript files, returned as one JSON object with each check's result and exit code. Reports only; edits nothing.",
+  "label": "Run prose checks",
+  "run": "run",
+  "args": {
+    "paths": {
+      "type": "string",
+      "required": true,
+      "description": "manuscript files, space-separated, from the project root"
+    },
+    "style": {
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "the style id (default: the narrator of the files' book, from the writer config)"
+    }
+  },
+  "timeout": 300,
+  "triggers": [],
+  "gate": false,
+  "expose": {
+    "canvas": true
+  }
+}

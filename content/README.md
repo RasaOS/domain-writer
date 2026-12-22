@@ -28,7 +28,7 @@ rules live under its own namespace).
 | `style-guide-rules.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
 | `negative-space-rules.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
 
-### `skills/` — 22 skills
+### `skills/` — 28 skills
 
 Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`;
 rasa.core's `bin/init` mirrors each to `.agents/skills/`. The universal
@@ -57,6 +57,12 @@ rasa.core's and are not shipped here (SA-036 SC-001).
 | `memory-promote/` | Capture a stabilised observation or method to `memory/` and index it |
 | `manuscript-export/` | Concatenate the manuscript into one readable file |
 | `auto-context/` | Toggle the session-start and session-end hooks (`on`, `off`, `status`) |
+| `audit-book/` | The book audit before a tightening draft: fat by kind, later canon, pace levers, folds, lines that must not move, CANON? questions, per-chapter appendix (`references/audit-template.md`, `fat-kinds.md`) |
+| `read-book/` | The fresh read after a pass: seams, voice, grammar; every finding quoted with `file:line` and a recast (`references/read-template.md`) |
+| `apply-findings/` | The fixer: verify each finding in place, apply or decline with reasons, frozen set and restores untouched, engine checks after (`references/fixes-log-template.md`) |
+| `plan-revision/` | A writer's literary brief for a finished book turned into a scene-level revision plan built only from beats the book already holds |
+| `tighten/` | Apply one revision plan to one book as a prose pass (the five-part sentence test, cuts and recasts), leaving a pass log the engine validates |
+| `tag-and-build/` | Cut an official draft: the LOCKED version row, the annotated tag in the config's tag pattern, the PDF under the config's size cap |
 | `literary-review/` | The professional editor's pass over one chapter: five passes against the voice file, style guide and canon, the engine's numbers as evidence, a PASS/REOPEN note with `file:line` findings (`references/review-template.md`) |
 | `storykit/` | The engine: Python modules (`engine/config.py` first) every check and `writer-*` function calls; driven by `.rasa/local/writer.json` |
 

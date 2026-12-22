@@ -67,7 +67,10 @@ class LoadTests(unittest.TestCase):
                 ({"id": "t", "rows": [{"name": "x", "kind": "count"}]}, 'needs a "pattern"'),
                 ({"id": "t", "rows": [{"name": "x", "kind": "count", "pattern": "("}]}, "not a regular expression"),
                 ({"id": "t", "rows": [{"name": "x", "kind": "nope"}]}, "unknown kind"),
-                ({"id": "t", "rows": [{"name": "x", "kind": "words", "target": {"eq": 1}}]}, 'target keys are "min" and "max"'),
+                ({"id": "t", "rows": [{"name": "x", "kind": "words", "target": {"eq": 1}}]}, 'target keys are min, max'),
+                ({"id": "t", "rows": [{"name": "x", "kind": "sections_open_on", "pattern": "a", "target": {"max": 1}}]}, 'target keys are min_ratio, max_ratio'),
+                ({"id": "t", "rows": [{"name": "x", "kind": "words", "except_files": ["("]}]}, "except_files '(' is not a regex"),
+                ({"id": "t", "rows": [{"name": "x", "kind": "wordlist"}]}, 'kind wordlist needs "words_file"'),
                 ({"id": "t", "rows": [{"name": "x", "kind": "words", "colour": 1}]}, 'unknown key "rows[0].colour"'),
                 ({"id": "t", "inherits": "base", "keep": ["nothing"], "rows": []}, '"keep" names "nothing"'),
                 ({"id": "t", "inherits": "base", "keep": ["words"], "drop": ["words"], "rows": []}, 'not both'),
@@ -130,6 +133,33 @@ class CheckTests(unittest.TestCase):
         vals, _, _ = res["Ann outside the opening paragraph"]
         self.assertEqual(vals[A1], 0)      # Ann is named in the first prose paragraph only
         self.assertEqual(vals[A2], 0)      # 02-y names her in its first paragraph too
+
+    def test_ratio_targets_exceptions_and_wordlist(self):
+        text = "At six the lamp came on. Ann saw it.\n\n---\n\nNobody came. Ann waited.\n"
+        t = style.narration(text)
+        row = {"name": "s", "kind": "sections_open_on", "pattern": r"\bsix\b", "target": {"min_ratio": 0.5}}
+        self.assertTrue(style.meets(row["target"], style.measure(row, t, [])))          # 1/2 >= 0.5
+        self.assertFalse(style.meets({"min_ratio": 0.75}, "1/2"))
+        self.assertFalse(style.meets({"max_ratio": 0}, "1/2"))
+        self.assertTrue(style.meets({"max_ratio": 0}, "0/2"))
+        self.assertTrue(style.meets({"min_ratio": 1}, "0/0"))                          # no sections: nothing to judge
+        files = ["/x/01-a.md", "/x/02-b.md", "/x/03-c.md"]
+        row = {"name": "t", "except_files": ["^01-", "last"]}
+        self.assertEqual([style.exempt(row, f, files) for f in files], [True, False, True])
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
+            fh.write("# words\n\nA note line.\n\n- okay / OK (reads modern), weekend (as a noun: avoid), hello as a greeting, electric anything, keg party, process (verb)\n")
+            path = fh.name
+        try:
+            words = [w for w, _ in style.wordlist(path)]
+            self.assertEqual(words, ["okay", "OK", "electric", "keg party"])
+            self.assertEqual(style.words_skipped(path), ["weekend", "hello as a greeting", "process"])  # uses, not words: not checked
+            row = {"name": "w", "kind": "wordlist", "words_file": path, "_words_path": path, "target": {"max": 0}}
+            t2 = "It was okay, an electric weekend; hello. A Keg Party, she said; okayness aside."
+            self.assertEqual(style.measure(row, t2, []), 3)          # okay, electric, keg party; not okayness, hello or weekend
+            self.assertEqual(style.words_hit(row, t2), ["electric", "keg party", "okay"])
+        finally:
+            os.remove(path)
 
     def test_command_line_infers_the_style_from_the_book(self):
         code, out = run(["check", B1])

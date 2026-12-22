@@ -34,10 +34,18 @@ Row kinds (every row: "name", "kind", optional "target" {"min", "max"} or null, 
                      a second pattern's count
     rate             matches of "pattern" per 1,000 words, one decimal
     para_final_rate  paragraph-final sentences matching "has" and none of "has_not", per 1,000 words, one decimal
-    sections_open_on sections (split at a line of ---) whose first sentence matches "pattern", printed n/total
+    sections_open_on sections (split at a line of ---) whose first sentence matches "pattern", printed n/total;
+                     "first_section" true judges the chapter's opening section only (n/1)
     position         matches of "pattern" outside the file's first prose paragraph (a --- rule or a lone
                      bold/italic dateline paragraph is skipped)
+    wordlist         matches of any word or phrase in "words_file" (a project file: bullet lines of items separated
+                     by commas; "a / b" are alternatives; a "(note)" is dropped), whole words, case-insensitive; an
+                     item that names a use ("fine as an answer") is skipped and reported; --json lists the words
+                     hit and the items skipped
     by_hand          a rule with no pattern: printed as "by hand", never marked
+A target is {"min", "max"} on the row's number; for sections_open_on it is {"min_ratio", "max_ratio"} on n/total.
+A row with "except_files": ["^01-", "last"] is measured but never marked on files whose name matches a pattern
+("last" is the last file given): the chapter the rule exempts.
 
 Text handling is the one voice-stats.py used, kept for parity: HTML comments and lines starting '#' removed, blank
 lines kept so paragraphs and sections survive; sentences are split at . ! ? before a capital, with quoted speech and
@@ -55,13 +63,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine import config  # noqa: E402
 
 KINDS = ('words', 'mean_sentence', 'long_sentences', 'short_rate', 'opener_pct', 'opener_run', 'sentence_match',
-         'count', 'rate', 'para_final_rate', 'sections_open_on', 'position', 'by_hand')
+         'count', 'rate', 'para_final_rate', 'sections_open_on', 'position', 'wordlist', 'by_hand')
 NEEDS_PATTERN = ('opener_pct', 'opener_run', 'sentence_match', 'count', 'rate', 'sections_open_on', 'position')
 TOP_KEYS = {'id': str, 'narrator': str, 'inherits': str, 'keep': list, 'drop': list, 'rows': list, 'list': dict,
             'split': dict, 'voice_file': str, 'note': str, 'book': str, 'unit': str}
 ROW_KEYS = {'name': str, 'kind': str, 'pattern': str, 'target': (dict, type(None)), 'flags': str, 'scope': str,
             'when': str, 'rule': str, 'note': str, 'min_words': int, 'max_words': int, 'run': int,
-            'strip_quotes': bool, 'minus': dict, 'has': str, 'has_not': list, 'inherited': str}
+            'strip_quotes': bool, 'minus': dict, 'has': str, 'has_not': list, 'inherited': str,
+            'except_files': list, 'words_file': str, 'first_section': bool}
 LIST_KEYS = {'long': int, 'short': int, 'body_after': str, 'opener': str, 'markers': str, 'feelings': str,
              'shapes': list, 'you': str, 'word': str}
 SPLIT_KEYS = {'over': int, 'body_after': str, 'subjects': str, 'min_semicolon': int, 'min_and_left': int,
@@ -114,6 +123,45 @@ def _rx(row, key='pattern'):
 
 # ---- the row kinds -------------------------------------------------------------------------------------------------
 
+_WORDLISTS = {}
+
+
+def wordlist(path):
+    """[(phrase, regex)] from a project word-list file: bullet lines, items split at commas, '(notes)' dropped,
+    'a / b' alternatives, 'x anything' reduced to x. An item qualified by a usage ('fine as an answer', 'issue for
+    problem') names a use, not a word, and is skipped (see words_skipped). Cached per path."""
+    if path not in _WORDLISTS:
+        if not os.path.isfile(path):
+            raise StyleError(f'words_file {path} not found')
+        items, skipped = [], []
+        with open(path, encoding='utf-8') as fh:
+            for line in fh:
+                if not line.lstrip().startswith(('-', '*')):
+                    continue
+                # a '(note)' is dropped, but a parenthesis that names a use ('(verb)', '(as a noun ...)', '(for
+                # problem)') qualifies the item, as an inline 'x as y' does: such items are a use, not a word
+                body = re.sub(r'\(([^)]*)\)', lambda m: ' QUALIFIED ' if re.match(r'\s*(as |for |verb)', m.group(1)) else '', line.lstrip()[1:])
+                for item in body.split(','):
+                    for alt in item.split('/'):
+                        w = alt.strip().strip(' .;:')
+                        if not w:
+                            continue
+                        if 'QUALIFIED' in w or re.search(r'\s(as|for)\s', w):
+                            skipped.append(w.replace(' QUALIFIED', '').strip())
+                            continue
+                        w = re.sub(r'\s+anything$', '', w)
+                        items.append((w, re.compile(r'\b' + re.escape(w) + r'\b', re.I)))
+        _WORDLISTS[path] = items
+        _WORDLISTS[path + '#skipped'] = skipped
+    return _WORDLISTS[path]
+
+
+def words_skipped(path):
+    """The usage-qualified items of a word list the tool cannot check."""
+    wordlist(path)
+    return _WORDLISTS[path + '#skipped']
+
+
 def measure(row, t, S):
     """The row's value for one file's narration t and sentences S: a number, a string (n/total), or None."""
     kind = row['kind']
@@ -156,25 +204,59 @@ def measure(row, t, S):
     if kind == 'sections_open_on':
         rx = _rx(row)
         secs = [s.strip() for s in re.split(r'\n---\n', t) if s.strip()]
+        if row.get('first_section'):
+            secs = secs[:1]  # the chapter's opening only
         first = [re.sub(r'\s+', ' ', s).split('.')[0] for s in secs]
         return f'{sum(bool(rx.search(x)) for x in first)}/{len(secs)}'
     if kind == 'position':
         paras = [p.strip() for p in re.split(r'\n\s*\n', t) if p.strip() and not NOT_PROSE.match(p.strip())]
         return sum(len(_rx(row).findall(p)) for p in paras[1:])
+    if kind == 'wordlist':
+        if 'words_file' not in row:
+            raise StyleError(f'row "{row["name"]}": kind wordlist needs "words_file"')
+        return sum(len(rx.findall(t)) for _, rx in wordlist(row['_words_path']))
     if kind == 'by_hand':
         return None
     raise StyleError(f'row "{row["name"]}": unknown kind {kind!r}')
 
 
+def words_hit(row, t):
+    """The word-list phrases found in t (for --json)."""
+    return sorted({w for w, rx in wordlist(row['_words_path']) if rx.search(t)})
+
+
 def meets(target, v):
-    """True when v is inside the target (or there is no target, or v is not a number)."""
-    if target is None or v is None or isinstance(v, str):
+    """True when v is inside the target (or there is no target, or v is not a number); an 'n/total' value is
+    judged by min_ratio / max_ratio (an empty total passes)."""
+    if target is None or v is None:
+        return True
+    if isinstance(v, str):
+        m = re.fullmatch(r'(\d+)/(\d+)', v)
+        if not m or int(m.group(2)) == 0:
+            return True
+        ratio = int(m.group(1)) / int(m.group(2))
+        if 'min_ratio' in target and ratio < target['min_ratio']:
+            return False
+        if 'max_ratio' in target and ratio > target['max_ratio']:
+            return False
         return True
     if 'min' in target and v < target['min']:
         return False
     if 'max' in target and v > target['max']:
         return False
     return True
+
+
+def exempt(row, path, files):
+    """True when the row's except_files names this file ('last' = the last file given)."""
+    name = os.path.basename(path)
+    for pat in row.get('except_files', []):
+        if pat == 'last':
+            if path == files[-1]:
+                return True
+        elif re.search(pat, name):
+            return True
+    return False
 
 
 # ---- styles --------------------------------------------------------------------------------------------------------
@@ -205,9 +287,21 @@ def _validate_row(row, i, path):
         if row['kind'] == 'para_final_rate' and 'has' not in row:
             raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": kind para_final_rate needs "has"')
     if row.get('target') is not None:
+        ratio = row.get('kind') == 'sections_open_on'
+        keys = ('min_ratio', 'max_ratio') if ratio else ('min', 'max', 'min_ratio', 'max_ratio') if 'kind' not in row else ('min', 'max')
         for k, v in row['target'].items():
-            if k not in ('min', 'max') or isinstance(v, bool) or not isinstance(v, (int, float)):
-                raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": target keys are "min" and "max", numbers')
+            if k not in keys or isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": target keys are {", ".join(keys)}, numbers')
+    for pat in row.get('except_files', []):
+        if not isinstance(pat, str):
+            raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": except_files entries are strings')
+        if pat != 'last':
+            try:
+                re.compile(pat)
+            except re.error as e:
+                raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": except_files {pat!r} is not a regex ({e})')
+    if row.get('kind') == 'wordlist' and 'words_file' not in row:
+        raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": kind wordlist needs "words_file"')
     if row.get('scope', 'file') not in ('file', 'book'):
         raise StyleError(f'style {path}: rows[{i}] "{row["name"]}": scope is "file" or "book"')
     try:
@@ -323,7 +417,7 @@ def check(style, files):
                 continue
             v = measure(row, texts[f], sents[f])
             values[f] = 'by hand' if v is None else v
-            marks[f] = row.get('scope', 'file') == 'file' and not meets(row.get('target'), v)
+            marks[f] = row.get('scope', 'file') == 'file' and not exempt(row, f, files) and not meets(row.get('target'), v)
         bv = bm = None
         if row.get('scope') == 'book':
             whole = '\n\n'.join(texts[f] for f in files if not (when and not when.search(texts[f])))
@@ -349,6 +443,9 @@ def print_table(files, results, book_column):
 def cmd_check(a, cfg):
     name = style_for(cfg, a.files, a.style)
     style = load(name, cfg.abspath(cfg.styles_dir))
+    for row in style['rows']:
+        if row.get('kind') == 'wordlist':
+            row['_words_path'] = cfg.abspath(row['words_file'])
     results = check(style, a.files)
     book_column = any(r.get('scope') == 'book' for r in style['rows'])
     missed = sum(1 for _, _, marks, _, bm in results for m in list(marks.values()) + [bm] if m)
@@ -356,7 +453,10 @@ def cmd_check(a, cfg):
         print(json.dumps({'style': name, 'chain': style['chain'], 'files': a.files, 'missed': missed, 'rows': [
             {'name': row['name'], 'kind': row['kind'], 'target': row.get('target'), 'scope': row.get('scope', 'file'),
              'values': {f: values[f] for f in a.files}, 'marked': [f for f in a.files if marks[f]],
-             'book': bv, 'book_marked': bm} for row, values, marks, bv, bm in results]}, indent=1, ensure_ascii=False))
+             'exempt': [f for f in a.files if exempt(row, f, a.files)], 'book': bv, 'book_marked': bm,
+             **({'words_hit': {f: words_hit(row, narration(open(f, encoding='utf-8').read())) for f in a.files},
+                 'words_skipped': words_skipped(row['_words_path'])}
+                if row['kind'] == 'wordlist' else {})} for row, values, marks, bv, bm in results]}, indent=1, ensure_ascii=False))
     else:
         print_table(a.files, results, book_column)
     return 0
@@ -375,7 +475,7 @@ def cmd_brief(a, cfg):
         t = r.get('target')
         tgt = 'reported' if t is None else ' '.join(f'{k} {v}' for k, v in t.items())
         src = ('from ' + r['inherited'] + (', overridden' if r.get('overrides') else '')) if r.get('inherited') else 'own'
-        extra = ''.join(f'; {k} {r[k]}' for k in ('scope', 'when', 'rule') if k in r)
+        extra = ''.join(f'; {k} {r[k]}' for k in ('scope', 'when', 'except_files', 'words_file', 'rule') if k in r)
         print(f"  {r['name']:58} {r['kind']:16} {tgt:14} {src}{extra}")
     return 0
 

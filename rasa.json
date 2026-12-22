@@ -76,7 +76,7 @@
         "from": "content/skills/",
         "to": ".claude/skills/",
         "policy": "directory-mirror",
-        "note": "22 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, literary-review, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, storykit, validate-benchmark, voice-check, where-am-i. storykit is the engine: Python modules the other skills and the writer-* functions call."
+        "note": "28 writing-craft skills (core's bin/init mirrors each to .agents/skills/): apply-findings, audit-book, audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, literary-review, load-session, location-card, manuscript-export, memory-promote, negative-space-update, plan-revision, read-book, revise-scene, save-session, scene-state, storykit, tag-and-build, tighten, validate-benchmark, voice-check, where-am-i. storykit is the engine: Python modules the other skills and the writer-* functions call."
       },
       {
         "from": "content/rules/",
@@ -89,6 +89,24 @@
         "to": ".claude/agents/",
         "policy": "directory-mirror",
         "note": "4 writing-craft agents: continuity-checker, voice-checker, period-fidelity-checker, negative-space-tracker."
+      },
+      {
+        "from": "content/stamps/",
+        "to": ".rasa/stamps/domain-writer/",
+        "policy": "directory-mirror",
+        "note": "ruling, version, continuity-sheet stamp models (registered by rasa new stamp)."
+      },
+      {
+        "from": "content/flows/",
+        "to": ".rasa/flows/domain-writer/",
+        "policy": "directory-mirror",
+        "note": "the tighten flow (registered by rasa new flow)."
+      },
+      {
+        "from": "content/functions/",
+        "to": ".rasa/functions/domain-writer/",
+        "policy": "directory-mirror",
+        "note": "writer-count, writer-checks, writer-passlog, writer-frozen-check: thin runs over the storykit engine (registered by rasa new function); none gates, none is hooked."
       }
     ]
   },
@@ -99,7 +117,7 @@
         "from": "seed/writer.config.json.template",
         "to": ".rasa/local/writer.json",
         "policy": "skip-if-exists",
-        "note": "The project-owned writer config: series, manuscript root, chapter and tag patterns, books (id, short, label, title, narrator, folders), the paths the engine reads (styles, versioning, frozen sets, period file, style guide, PDF css and manifests). Ships with TODO values; the engine refuses, naming the key, until they are filled. Lives under .rasa/local/ (project-owned by core's structure rules)."
+        "note": "The project-owned writer config: series, manuscript root, chapter and tag patterns, books (id, short, label, title, narrator, folders), the paths the engine reads (styles, versioning, frozen sets, period file, style guide, the rulings record, PDF css and manifests). Ships with TODO values; the engine refuses, naming the key, until they are filled. Lives under .rasa/local/ (project-owned by core's structure rules)."
       },
       {
         "from": "seed/MEMORY.md.template",

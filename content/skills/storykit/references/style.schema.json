@@ -4,64 +4,219 @@
   "title": "Narrator style",
   "description": "One narrator's measurable rules: the rows engine/style.py checks a chapter against. Lives in the project at <styles_dir>/<id>.json (writer config). A style may inherit another in the same folder; inherited rows are kept or dropped by name and their targets overridden by a row of the same name. engine/style.py validates this shape itself (stdlib); this document is the contract.",
   "type": "object",
-  "required": ["id", "rows"],
+  "required": [
+    "id",
+    "rows"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "description": "The file name without .json."},
-    "narrator": {"type": "string", "description": "The narrator's name as the project writes it."},
-    "book": {"type": "string", "description": "The writer-config book id this narrator tells."},
-    "unit": {"type": "string", "description": "What a column is for this narrator: chapter (default) or episode."},
-    "voice_file": {"type": "string", "description": "The voice file whose rules the rows serve."},
-    "note": {"type": "string"},
-    "inherits": {"type": "string", "description": "Another style id in the same folder; its resolved rows come first."},
-    "keep": {"type": "array", "items": {"type": "string"}, "description": "With inherits: only these inherited rows (by name) survive. Not with drop."},
-    "drop": {"type": "array", "items": {"type": "string"}, "description": "With inherits: these inherited rows (by name) are removed. Not with keep."},
+    "id": {
+      "type": "string",
+      "description": "The file name without .json."
+    },
+    "narrator": {
+      "type": "string",
+      "description": "The narrator's name as the project writes it."
+    },
+    "book": {
+      "type": "string",
+      "description": "The writer-config book id this narrator tells."
+    },
+    "unit": {
+      "type": "string",
+      "description": "What a column is for this narrator: chapter (default) or episode."
+    },
+    "voice_file": {
+      "type": "string",
+      "description": "The voice file whose rules the rows serve."
+    },
+    "note": {
+      "type": "string"
+    },
+    "inherits": {
+      "type": "string",
+      "description": "Another style id in the same folder; its resolved rows come first."
+    },
+    "keep": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With inherits: only these inherited rows (by name) survive. Not with drop."
+    },
+    "drop": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "With inherits: these inherited rows (by name) are removed. Not with keep."
+    },
     "rows": {
       "type": "array",
-      "items": {"$ref": "#/$defs/row"},
+      "items": {
+        "$ref": "#/$defs/row"
+      },
       "description": "Own rows in print order. A row whose name matches an inherited row overrides it in place (its target, and any key given); a new row needs a kind and is appended."
     },
-    "list": {"$ref": "#/$defs/list"},
-    "split": {"$ref": "#/$defs/split"}
+    "list": {
+      "$ref": "#/$defs/list"
+    },
+    "split": {
+      "$ref": "#/$defs/split"
+    }
   },
   "$defs": {
     "target": {
       "oneOf": [
-        {"type": "null", "description": "Reported, never marked."},
+        {
+          "type": "null",
+          "description": "Reported, never marked."
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "properties": {"min": {"type": "number"}, "max": {"type": "number"}},
-          "description": "The value must satisfy min <= v <= max; either bound may be absent. An exact value is min = max."
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "min_ratio": {
+              "type": "number"
+            },
+            "max_ratio": {
+              "type": "number"
+            }
+          },
+          "description": "The value must satisfy min <= v <= max; either bound may be absent. An exact value is min = max. For sections_open_on the keys are min_ratio / max_ratio on n/total (an empty total passes)."
         }
       ]
     },
     "row": {
       "type": "object",
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": {"type": "string", "description": "The printed row name; the key inheritance matches on."},
+        "name": {
+          "type": "string",
+          "description": "The printed row name; the key inheritance matches on."
+        },
         "kind": {
           "type": "string",
-          "enum": ["words", "mean_sentence", "long_sentences", "short_rate", "opener_pct", "opener_run", "sentence_match", "count", "rate", "para_final_rate", "sections_open_on", "position", "by_hand"],
-          "description": "words: prose words. mean_sentence: mean words per sentence (dialogue stripped), one decimal. long_sentences: sentences >= min_words. short_rate: sentences <= max_words per 1,000 words. opener_pct: % of sentences whose start matches pattern. opener_run: runs of `run` consecutive sentences whose start matches pattern. sentence_match: sentences whose start matches pattern. count: matches of pattern (strip_quotes: outside speech; minus: subtract a second pattern's count). rate: matches per 1,000 words. para_final_rate: paragraph-final sentences matching `has` and none of `has_not`, per 1,000 words. sections_open_on: sections (split at a --- line) whose first sentence matches pattern, printed n/total, never marked. position: matches of pattern outside the first prose paragraph. by_hand: no pattern; printed as 'by hand'."
+          "enum": [
+            "words",
+            "mean_sentence",
+            "long_sentences",
+            "short_rate",
+            "opener_pct",
+            "opener_run",
+            "sentence_match",
+            "count",
+            "rate",
+            "para_final_rate",
+            "sections_open_on",
+            "position",
+            "wordlist",
+            "by_hand"
+          ],
+          "description": "words: prose words. mean_sentence: mean words per sentence (dialogue stripped), one decimal. long_sentences: sentences >= min_words. short_rate: sentences <= max_words per 1,000 words. opener_pct: % of sentences whose start matches pattern. opener_run: runs of `run` consecutive sentences whose start matches pattern. sentence_match: sentences whose start matches pattern. count: matches of pattern (strip_quotes: outside speech; minus: subtract a second pattern's count). rate: matches per 1,000 words. para_final_rate: paragraph-final sentences matching `has` and none of `has_not`, per 1,000 words. sections_open_on: sections (split at a --- line) whose first sentence matches pattern, printed n/total, never marked. position: matches of pattern outside the first prose paragraph. by_hand: no pattern; printed as 'by hand'. wordlist: matches of any phrase in words_file (bullet lines, comma-separated items, 'a / b' alternatives, '(notes)' dropped, 'x as ...' keeps x), whole words, case-insensitive."
         },
-        "pattern": {"type": "string", "description": "A Python regular expression. Required by opener_pct, opener_run, sentence_match, count, rate, sections_open_on, position."},
-        "flags": {"type": "string", "pattern": "^[ism]*$", "description": "Regex flags: i (ignore case), s (dot matches newline), m (multiline)."},
-        "target": {"$ref": "#/$defs/target"},
-        "scope": {"type": "string", "enum": ["file", "book"], "default": "file", "description": "file: measured and marked per column. book: also measured over all the files given, in a final `book` column, and marked there only."},
-        "when": {"type": "string", "description": "A regex: the row applies to a file only when it matches the file's prose (a quirk due only when its character is on the page); otherwise the cell prints '-'."},
-        "rule": {"type": "string", "description": "The voice-file rule and line this row serves."},
-        "note": {"type": "string"},
-        "min_words": {"type": "integer", "description": "long_sentences: the threshold (default 60)."},
-        "max_words": {"type": "integer", "description": "short_rate: the threshold (default 6)."},
-        "run": {"type": "integer", "description": "opener_run: the run length (default 3)."},
-        "strip_quotes": {"type": "boolean", "description": "count: remove quoted speech before counting."},
-        "minus": {"type": "object", "required": ["pattern"], "properties": {"pattern": {"type": "string"}, "flags": {"type": "string"}}, "description": "count: a second pattern whose count (on the full prose) is subtracted."},
-        "has": {"type": "string", "description": "para_final_rate: the regex a paragraph-final sentence must match."},
-        "has_not": {"type": "array", "items": {"type": "string"}, "description": "para_final_rate: regexes the sentence must not match."},
-        "inherited": {"type": "string", "description": "Set by the engine on resolved rows: the base style the row came from. Not written by hand."}
+        "pattern": {
+          "type": "string",
+          "description": "A Python regular expression. Required by opener_pct, opener_run, sentence_match, count, rate, sections_open_on, position."
+        },
+        "flags": {
+          "type": "string",
+          "pattern": "^[ism]*$",
+          "description": "Regex flags: i (ignore case), s (dot matches newline), m (multiline)."
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "file",
+            "book"
+          ],
+          "default": "file",
+          "description": "file: measured and marked per column. book: also measured over all the files given, in a final `book` column, and marked there only."
+        },
+        "when": {
+          "type": "string",
+          "description": "A regex: the row applies to a file only when it matches the file's prose (a quirk due only when its character is on the page); otherwise the cell prints '-'."
+        },
+        "rule": {
+          "type": "string",
+          "description": "The voice-file rule and line this row serves."
+        },
+        "note": {
+          "type": "string"
+        },
+        "min_words": {
+          "type": "integer",
+          "description": "long_sentences: the threshold (default 60)."
+        },
+        "max_words": {
+          "type": "integer",
+          "description": "short_rate: the threshold (default 6)."
+        },
+        "run": {
+          "type": "integer",
+          "description": "opener_run: the run length (default 3)."
+        },
+        "strip_quotes": {
+          "type": "boolean",
+          "description": "count: remove quoted speech before counting."
+        },
+        "minus": {
+          "type": "object",
+          "required": [
+            "pattern"
+          ],
+          "properties": {
+            "pattern": {
+              "type": "string"
+            },
+            "flags": {
+              "type": "string"
+            }
+          },
+          "description": "count: a second pattern whose count (on the full prose) is subtracted."
+        },
+        "has": {
+          "type": "string",
+          "description": "para_final_rate: the regex a paragraph-final sentence must match."
+        },
+        "has_not": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "para_final_rate: regexes the sentence must not match."
+        },
+        "inherited": {
+          "type": "string",
+          "description": "Set by the engine on resolved rows: the base style the row came from. Not written by hand."
+        },
+        "except_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Filename regexes (or the literal 'last' = the last file given) on which the row is measured but never marked: the chapters a rule exempts."
+        },
+        "words_file": {
+          "type": "string",
+          "description": "wordlist: the project file holding the words, from the project root."
+        },
+        "first_section": {
+          "type": "boolean",
+          "description": "sections_open_on: judge only the chapter's opening section (n/1)."
+        }
       }
     },
     "list": {
@@ -69,30 +224,83 @@
       "additionalProperties": false,
       "description": "What `style.py list` prints for a chapter: the sentences to recast.",
       "properties": {
-        "long": {"type": "integer", "description": "A sentence of at least this many words is LONG (default 55)."},
-        "short": {"type": "integer", "description": "A sentence of at most this many words is SHORT (default 6)."},
-        "body_after": {"type": "string", "description": "A regex (multiline): the body starts after the first line that matches it (a dateline); absent, the whole file."},
-        "opener": {"type": "string", "description": "Regex for an opener sentence (default ^\"?I\\b)."},
-        "markers": {"type": "string", "description": "Regex for the other narrators' markers."},
-        "feelings": {"type": "string", "description": "Regex for stated feelings."},
-        "shapes": {"type": "array", "items": {"type": "string"}, "description": "Literal phrases to list as shapes."},
-        "you": {"type": "string", "description": "Regex counted as the reader addressed (default \\b[Yy]ou\\b|\\byour\\b)."},
-        "word": {"type": "string", "description": "A lower-cased word whose occurrences are counted and printed in capitals."}
+        "long": {
+          "type": "integer",
+          "description": "A sentence of at least this many words is LONG (default 55)."
+        },
+        "short": {
+          "type": "integer",
+          "description": "A sentence of at most this many words is SHORT (default 6)."
+        },
+        "body_after": {
+          "type": "string",
+          "description": "A regex (multiline): the body starts after the first line that matches it (a dateline); absent, the whole file."
+        },
+        "opener": {
+          "type": "string",
+          "description": "Regex for an opener sentence (default ^\"?I\\b)."
+        },
+        "markers": {
+          "type": "string",
+          "description": "Regex for the other narrators' markers."
+        },
+        "feelings": {
+          "type": "string",
+          "description": "Regex for stated feelings."
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Literal phrases to list as shapes."
+        },
+        "you": {
+          "type": "string",
+          "description": "Regex counted as the reader addressed (default \\b[Yy]ou\\b|\\byour\\b)."
+        },
+        "word": {
+          "type": "string",
+          "description": "A lower-cased word whose occurrences are counted and printed in capitals."
+        }
       }
     },
     "split": {
       "type": "object",
-      "required": ["subjects"],
+      "required": [
+        "subjects"
+      ],
       "additionalProperties": false,
       "description": "What `style.py split` does to a chapter in place: sentences longer than `over` words are split at the first '; ' (both halves >= min_semicolon words) or at ', and <subject>' (left >= min_and_left, right >= min_and_right, right not starting with not_after_and). Sentences with a quotation mark are left alone.",
       "properties": {
-        "over": {"type": "integer", "description": "Default 40."},
-        "body_after": {"type": "string", "description": "As in list; required to match when given, else nothing is split."},
-        "subjects": {"type": "string", "description": "A regex group of the words a second clause may start with, case-insensitive."},
-        "min_semicolon": {"type": "integer", "description": "Default 9."},
-        "min_and_left": {"type": "integer", "description": "Default 14."},
-        "min_and_right": {"type": "integer", "description": "Default 11."},
-        "not_after_and": {"type": "string", "description": "Regex; default (that|which|who)\\b."}
+        "over": {
+          "type": "integer",
+          "description": "Default 40."
+        },
+        "body_after": {
+          "type": "string",
+          "description": "As in list; required to match when given, else nothing is split."
+        },
+        "subjects": {
+          "type": "string",
+          "description": "A regex group of the words a second clause may start with, case-insensitive."
+        },
+        "min_semicolon": {
+          "type": "integer",
+          "description": "Default 9."
+        },
+        "min_and_left": {
+          "type": "integer",
+          "description": "Default 14."
+        },
+        "min_and_right": {
+          "type": "integer",
+          "description": "Default 11."
+        },
+        "not_after_and": {
+          "type": "string",
+          "description": "Regex; default (that|which|who)\\b."
+        }
       }
     }
   }

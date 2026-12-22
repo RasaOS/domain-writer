@@ -1,0 +1,30 @@
+{
+  "name": "writer-frozen-check",
+  "description": "Check manuscript files against a book's frozen set (the lines an editing pass must not change): exit 1 and name every anchor no longer present in the file's current text.",
+  "label": "Check frozen lines",
+  "run": "run",
+  "args": {
+    "paths": {
+      "type": "string",
+      "required": true,
+      "description": "the files to check, space-separated, from the project root"
+    },
+    "frozen": {
+      "type": "string",
+      "required": true,
+      "description": "the frozen set, notes/frozen/<book>-<tag>.md, from the project root"
+    },
+    "json": {
+      "type": "bool",
+      "required": false,
+      "default": false,
+      "description": "machine-readable result"
+    }
+  },
+  "timeout": 120,
+  "triggers": [],
+  "gate": false,
+  "expose": {
+    "canvas": true
+  }
+}

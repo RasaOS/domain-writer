@@ -1,0 +1,18 @@
+{
+  "name": "ruling",
+  "description": "A numbered canon ruling: who ruled, on what words, what paths it binds, and whether it is canon or still a question (canon?). Read by plan-revision, tighten and apply-findings before they touch a line a ruling holds, and by canon propagation. A ruling is recorded once and not re-argued.",
+  "location": "notes/rulings/*.md",
+  "template": "record.md.template",
+  "fields": {
+    "name":    { "type": "string", "required": true,  "description": "kebab-case; equals the filename, e.g. 171-nine-places" },
+    "kind":    { "type": "string", "required": true,  "default": "ruling" },
+    "created": { "type": "date",   "required": true },
+    "n":       { "type": "string", "required": true,  "description": "the ruling's number in the project's sequence" },
+    "date":    { "type": "date",   "required": true,  "description": "the day it was ruled" },
+    "by":      { "type": "string", "required": true,  "description": "the person who ruled, or 'lead under delegation'" },
+    "status":  { "type": "enum",   "required": true,  "values": ["canon", "canon?"], "default": "canon?", "description": "canon when the person ruled; canon? when the lead ruled under delegation and the person has not confirmed" },
+    "binds":   { "type": "list",   "required": true,  "description": "the paths (files, or file:line) this ruling holds" },
+    "quote":   { "type": "string", "required": true,  "description": "the words ruled, verbatim" },
+    "tags":    { "type": "list",   "required": false }
+  }
+}

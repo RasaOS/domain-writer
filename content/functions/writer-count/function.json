@@ -1,0 +1,31 @@
+{
+  "name": "writer-count",
+  "description": "The one prose word count: words after HTML comments and header lines are removed, per manuscript file or folder, in the working tree or at a git ref. The number every log, plan and length rule quotes.",
+  "label": "Count prose",
+  "run": "run",
+  "args": {
+    "paths": {
+      "type": "string",
+      "required": true,
+      "description": "manuscript files or chapter folders, space-separated, from the project root"
+    },
+    "at": {
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "a git ref (tag, commit) to count instead of the working tree"
+    },
+    "json": {
+      "type": "bool",
+      "required": false,
+      "default": false,
+      "description": "print {\"files\": {path: words}, \"total\": n}"
+    }
+  },
+  "timeout": 120,
+  "triggers": [],
+  "gate": false,
+  "expose": {
+    "canvas": true
+  }
+}
