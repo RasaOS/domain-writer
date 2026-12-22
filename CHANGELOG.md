@@ -12,7 +12,10 @@ Reverse-chronological. Each entry is a version bump.
 - Dropped the `/sync`, `/promote` and `/whoami` skills (core ships them; SA-036 SC-001) and the lockfile and deployment seeds (core's `bin/init` upserts `.rasa/rasa.lock.json` and seeds `.rasa/deployment.md`; SC-003, SC-004).
 - `bin/init` and `bin/check-manifest` are byte-for-byte rasa.core 0.6.0's; `bin/install-into` removed (it wrapped the old installer and read `.claude/rasa.lock.json`).
 - Rules install to `.rasa/rules/domain-writer/` and are named `<topic>-rules.md`: `canon-rules.md`, `continuity-rules.md`, `negative-space-rules.md`, `period-rules.md`, `pov-rules.md`, `style-guide-rules.md`, `voice-rules.md`. Every reference in `content/` and `seed/` follows.
-- The skills entry in `rasa.json` enumerates all 20 craft skills.
+- The skills entry in `rasa.json` enumerates all 21 skills.
+- New `storykit` skill: the engine's home. `engine/config.py` finds and validates the project-owned writer config (`.rasa/local/writer.json`, seeded from `seed/writer.config.json.template` with TODO values; the loader refuses, naming the key, until filled). `tests/fixtures/story/` is the two-book fixture every engine parity test uses; `tests/test_config.py` covers the loader.
+- `engine/count.py`, `engine/frozen.py`, `engine/passlog.py`: the prose counter, the frozen-set builder/checker and the pass-log validator moved in at parity (byte-identical JSON against the project tools they came from on every book folder, a frozen build at a tag with held lines, and three pass logs); every story literal (chapter pattern, book table, short names, manuscript root, versioning file, frozen folder, restore owner, part-cite prefix) now comes from the writer config. `tests/test_engine.py` runs them on the fixture story. `count.paragraphs()` groups prose lines into paragraphs for the paragraph-level checks.
+- `engine/shapes.py`, `engine/prose_stats.py`, `engine/grammar.py`: shapes, prose-stats and grammar-sweep move into `engine/` at parity; the shape caps become data (`references/shapes.default.json`, project override at `<styles_dir>/shapes.json`).
 
 ## 0.3.3 — 2026-07-09
 

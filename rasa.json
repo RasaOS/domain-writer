@@ -76,7 +76,7 @@
         "from": "content/skills/",
         "to": ".claude/skills/",
         "policy": "directory-mirror",
-        "note": "20 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, validate-benchmark, voice-check, where-am-i."
+        "note": "21 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, storykit, validate-benchmark, voice-check, where-am-i. storykit is the engine: Python modules the other skills and the writer-* functions call."
       },
       {
         "from": "content/rules/",
@@ -95,6 +95,12 @@
   "seed": {
     "description": "One-time files copied at install only. Per canon ELEMENT_CONTRACT.md §7. Per-story working brain (bible/, characters/, plot/, voice/, ledgers/, setting/, MEMORY) — skip-if-exists, project-owned forever after install. The lockfile and the deployment layer are not seeded: rasa.core's bin/init upserts .rasa/rasa.lock.json and seeds .rasa/deployment.md (SA-036 SC-003, SC-004).",
     "files": [
+      {
+        "from": "seed/writer.config.json.template",
+        "to": ".rasa/local/writer.json",
+        "policy": "skip-if-exists",
+        "note": "The project-owned writer config: series, manuscript root, chapter and tag patterns, books (id, short, label, title, narrator, folders), the paths the engine reads (styles, versioning, frozen sets, period file, style guide, PDF css and manifests). Ships with TODO values; the engine refuses, naming the key, until they are filled. Lives under .rasa/local/ (project-owned by core's structure rules)."
+      },
       {
         "from": "seed/MEMORY.md.template",
         "to": "MEMORY.md",

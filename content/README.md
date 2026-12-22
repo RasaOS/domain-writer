@@ -28,7 +28,7 @@ rules live under its own namespace).
 | `style-guide-rules.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
 | `negative-space-rules.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
 
-### `skills/` — 20 skills
+### `skills/` — 21 skills
 
 Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`;
 rasa.core's `bin/init` mirrors each to `.agents/skills/`. The universal
@@ -57,6 +57,7 @@ rasa.core's and are not shipped here (SA-036 SC-001).
 | `memory-promote/` | Capture a stabilised observation or method to `memory/` and index it |
 | `manuscript-export/` | Concatenate the manuscript into one readable file |
 | `auto-context/` | Toggle the session-start and session-end hooks (`on`, `off`, `status`) |
+| `storykit/` | The engine: Python modules (`engine/config.py` first) every check and `writer-*` function calls; driven by `.rasa/local/writer.json` |
 
 ### `agents/` — 4 agents
 

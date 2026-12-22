@@ -1,0 +1,27 @@
+{
+  "series": "TODO the series or project name",
+  "manuscript_root": "manuscript",
+  "chapter_pattern": "^\\d{2}-.*\\.md$",
+  "books": [
+    {
+      "id": "1",
+      "short": "book1",
+      "label": "Book One",
+      "title": "TODO the title",
+      "narrator": "TODO the narrator's character id",
+      "folders": ["manuscript/book-1"]
+    }
+  ],
+  "tag_pattern": "{short}-draft-{major}.{minor}",
+  "styles_dir": "voice/styles",
+  "versioning": "notes/versioning.md",
+  "restore_owner": "TODO who may restore a cut line",
+  "frozen_dir": "notes/frozen",
+  "period_file": "setting/period.md",
+  "style_guide": "voice/style-guide.md",
+  "pdf": {
+    "css": "TODO the stylesheet the PDF build uses",
+    "manifests": {},
+    "size_cap_mb": 7
+  }
+}
