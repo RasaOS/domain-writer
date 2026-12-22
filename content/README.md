@@ -1,6 +1,6 @@
 # content/
 
-The **Toolkit-shape** payload for `rasa.domain.writer`. Ships the
+The **hybrid-shape** payload for `rasa.domain.writer` (see `SHAPE.md`). Ships the
 universal craft scaffolding Claude carries into any writing project
 that installs this Element.
 
@@ -14,22 +14,26 @@ and is scaffolded from `seed/` at install time.
 
 ### `rules/` — 7 files
 
-Project-side gates and conventions. Installed flat to `.claude/`
-(matches `domain-code` precedent for rules).
+Project-side gates and conventions, named `<topic>-rules.md`. Installed to
+`.rasa/rules/domain-writer/` (rasa.core's structure rules: every Element's
+rules live under its own namespace).
 
 | File | What it gates |
 |------|---------------|
-| `canon-discipline.md` | Don't invent canon — check `bible/` first; raise to canon when stable |
-| `pov-discipline.md` | Camera fidelity — what the POV character can and cannot see / know |
-| `voice-fidelity.md` | Voice consistency, character-specific quirks, against per-character benchmarks |
-| `period-fidelity.md` | Era and setting authenticity, anachronism guard |
-| `continuity-discipline.md` | Knowledge / scene-state / timeline / relationship-ledger consistency |
-| `style-guide-enforcement.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
-| `negative-space-discipline.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
+| `canon-rules.md` | Don't invent canon — check `bible/` first; raise to canon when stable |
+| `pov-rules.md` | Camera fidelity — what the POV character can and cannot see / know |
+| `voice-rules.md` | Voice consistency, character-specific quirks, against per-character benchmarks |
+| `period-rules.md` | Era and setting authenticity, anachronism guard |
+| `continuity-rules.md` | Knowledge / scene-state / timeline / relationship-ledger consistency |
+| `style-guide-rules.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
+| `negative-space-rules.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
 
-### `skills/` — 10 skills
+### `skills/` — 28 skills
 
-Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`.
+Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`;
+rasa.core's `bin/init` mirrors each to `.agents/skills/`. The universal
+skills (`/sync`, `/promote`, `/whoami`, `/scaffold`, `/codify`, `/flow`) are
+rasa.core's and are not shipped here (SA-036 SC-001).
 
 | Skill | Purpose |
 |-------|---------|
@@ -43,6 +47,24 @@ Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`.
 | `revise-scene/` | Revise an existing scene against rules and ledgers |
 | `character-card/` | Author or update a character file in `characters/` |
 | `location-card/` | Author or update a location file in `setting/locations/` |
+| `audit-continuity/` | Run the continuity-checker across the manuscript or an arc; unit-by-unit report |
+| `validate-benchmark/` | Lock a passage as a character's voice benchmark in `voice/benchmarks/` |
+| `find/` | Canon-aware search across bible, characters, plot, voice, ledgers, manuscript |
+| `brainstorm/` | Exploratory mode without rules-gating; promotes ideas to beats or questions at the end |
+| `where-am-i/` | Project-wide status: counts, drafted vs planned, open questions, foreshadow health |
+| `load-session/` | Session-start briefing from MEMORY, ledgers, next beats, last scene |
+| `save-session/` | Session-end state to `SAVED.md` so the next session resumes cleanly |
+| `memory-promote/` | Capture a stabilised observation or method to `memory/` and index it |
+| `manuscript-export/` | Concatenate the manuscript into one readable file |
+| `auto-context/` | Toggle the session-start and session-end hooks (`on`, `off`, `status`) |
+| `audit-book/` | The book audit before a tightening draft: fat by kind, later canon, pace levers, folds, lines that must not move, CANON? questions, per-chapter appendix (`references/audit-template.md`, `fat-kinds.md`) |
+| `read-book/` | The fresh read after a pass: seams, voice, grammar; every finding quoted with `file:line` and a recast (`references/read-template.md`) |
+| `apply-findings/` | The fixer: verify each finding in place, apply or decline with reasons, frozen set and restores untouched, engine checks after (`references/fixes-log-template.md`) |
+| `plan-revision/` | A writer's literary brief for a finished book turned into a scene-level revision plan built only from beats the book already holds |
+| `tighten/` | Apply one revision plan to one book as a prose pass (the five-part sentence test, cuts and recasts), leaving a pass log the engine validates |
+| `tag-and-build/` | Cut an official draft: the LOCKED version row, the annotated tag in the config's tag pattern, the PDF under the config's size cap |
+| `literary-review/` | The professional editor's pass over one chapter: five passes against the voice file, style guide and canon, the engine's numbers as evidence, a PASS/REOPEN note with `file:line` findings (`references/review-template.md`) |
+| `storykit/` | The engine: Python modules (`engine/config.py` first) every check and `writer-*` function calls; driven by `.rasa/local/writer.json` |
 
 ### `agents/` — 4 agents
 

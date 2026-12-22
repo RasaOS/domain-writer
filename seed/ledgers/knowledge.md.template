@@ -6,7 +6,7 @@ continuity failures are knowledge-state errors: a character
 acting on what they "should" know but haven't been shown
 learning, or failing to act on what they DO know.
 
-The `continuity-discipline.md` rule reads this file. The
+The `continuity-rules.md` rule reads this file. The
 `/knowledge-update` skill writes to it. The `continuity-checker`
 agent audits prose against it.
 
@@ -87,5 +87,5 @@ agent audits prose against it.
 - `ledgers/foreshadow.md` — how each secret gets planted before
   it's revealed
 - `ledgers/negative-space.md` — off-page learning events
-- `continuity-discipline.md` rule reads this file
+- `continuity-rules.md` rule reads this file
 - `/knowledge-update` skill writes to it

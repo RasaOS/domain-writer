@@ -115,7 +115,7 @@ Report:
   cites it directly; it informs prose.
 - **Format-neutral.** Works across novel / TV / film.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't backfill a character into a location they couldn't have
   reached.** Cross-check against the timeline + prior entries.
@@ -136,7 +136,7 @@ Report:
   expected.** It may need to come on-page in a future scene
   (POV shift, character report). Flag.
 
-## What "done" looks like
+## Done when
 
 - The scene's off-page log entries written
 - The ledger structure preserved

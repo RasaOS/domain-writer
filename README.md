@@ -36,7 +36,7 @@ mkdir my-new-story && cd my-new-story
 rasa install rasa.domain.writer       # pulls Element, runs bin/init
 # Scaffolds:
 #   CLAUDE.md
-#   .claude/rasa.lock.json
+#   .rasa/rasa.lock.json          (upserted by rasa.core's bin/init)
 #   .claude/{skills,agents}/    (toolkit)
 #   bible/  characters/  plot/  voice/  ledgers/  setting/
 #   manuscript/  notes/  MEMORY.md
@@ -51,11 +51,9 @@ own bible and ledgers.
 
 | Path | Purpose | Install policy |
 |------|---------|----------------|
-| `content/skills/*` | Writing-craft skills (10 to start) | directory-mirror → `.claude/skills/` |
-| `content/rules/*.md` | Writing-craft rules (7 to start) | directory-mirror → `.claude/` |
+| `content/skills/*` | Writing-craft skills (20) | directory-mirror → `.claude/skills/` (mirrored to `.agents/skills/`) |
+| `content/rules/*.md` | Writing-craft rules (7, `<topic>-rules.md`) | directory-mirror → `.rasa/rules/domain-writer/` |
 | `content/agents/*.md` | Claude subagent definitions (4 to start) | directory-mirror → `.claude/agents/` |
-| `seed/CLAUDE.md.template` | Per-project session contract | skip-if-exists |
-| `seed/rasa.lock.json.template` | Install-time pinned state | init-only-with-sha |
 | `seed/bible/*` | Per-story canon (world, factions, mythology, objects, glossary) | skip-if-exists |
 | `seed/characters/_template.md` | Per-character file template | skip-if-exists |
 | `seed/plot/*` | Spine, structure, beats | skip-if-exists |

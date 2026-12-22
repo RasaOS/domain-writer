@@ -118,7 +118,7 @@ Return the briefing in chat. Optionally archive to
 - **Compute, don't speculate.** Every flag should be grounded
   in a real file count, mtime, or ledger entry.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't auto-fix.** Surface gaps; don't run `/scene-state` or
   `/knowledge-update` silently to "tidy" before reporting.
@@ -146,7 +146,7 @@ Return the briefing in chat. Optionally archive to
 - **No targets set anywhere.** Don't invent target word counts /
   episode counts. Skip the ratio; report absolute numbers.
 
-## What "done" looks like
+## Done when
 
 - A briefing rendered
 - Health flags grounded

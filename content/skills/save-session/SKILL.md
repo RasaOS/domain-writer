@@ -135,7 +135,7 @@ DON'T auto-promote. Surface; let the writer decide.
 - **Action-oriented.** Each "What's open" entry should imply a
   next move.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't drown SAVED.md in the session's full chat history.** A
   page max.
@@ -153,7 +153,7 @@ DON'T auto-promote. Surface; let the writer decide.
   SAVED.md. Risk of clobber — surface this if detected (two
   recent SAVED.md edits in different sessions).
 
-## What "done" looks like
+## Done when
 
 - SAVED.md updated with current session state
 - Uncommitted-changes warning if applicable

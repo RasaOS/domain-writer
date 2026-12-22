@@ -1,0 +1,43 @@
+{
+  "name": "writer-passlog",
+  "description": "Validate an editing pass log (every entry has its cite, old, new and reason) and check its Numbers table against the prose count of the book's chapters, in the tree or at git refs. Exit 1 on a malformed entry or a number that disagrees.",
+  "label": "Validate pass log",
+  "run": "run",
+  "args": {
+    "log": {
+      "type": "string",
+      "required": true,
+      "description": "the pass log, from the project root"
+    },
+    "book": {
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "the book id when the title does not name it"
+    },
+    "at": {
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "count the after column at this git ref"
+    },
+    "before": {
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "also check the before column at this git ref"
+    },
+    "json": {
+      "type": "bool",
+      "required": false,
+      "default": false,
+      "description": "machine-readable result"
+    }
+  },
+  "timeout": 300,
+  "triggers": [],
+  "gate": false,
+  "expose": {
+    "canvas": true
+  }
+}

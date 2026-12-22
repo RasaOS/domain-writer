@@ -1,0 +1,17 @@
+{
+  "name": "continuity-sheet",
+  "description": "The continuity sheet of one drafted unit (an episode, a chapter): its story date, who is on the page, the canon questions it raised, and where it leaves every present character. Written when a unit is drafted (the drafter, or continuity-keeper); read by the next unit's drafter, by audit-continuity and by canon propagation. The body carries the scene table and the prose; the stamp is what scripts read.",
+  "location": "ledgers/episodes/*.md",
+  "template": "record.md.template",
+  "fields": {
+    "name":            { "type": "string", "required": true,  "description": "kebab-case; equals the filename, e.g. s1e01-dec-01 or book2-ch07" },
+    "kind":            { "type": "string", "required": true,  "default": "continuity-sheet" },
+    "created":         { "type": "date",   "required": true },
+    "unit":            { "type": "string", "required": true,  "description": "the unit as the project names it: S1E01, Book 2 ch 7, Part 3 scene 12" },
+    "date":            { "type": "date",   "required": true,  "description": "the story date the unit covers (the first day when it spans two)" },
+    "characters":      { "type": "list",   "required": true,  "description": "everyone on the page in this unit, by character file name" },
+    "canon_questions": { "type": "list",   "required": true,  "description": "the CANON? questions the unit raised, one line each; [] when none" },
+    "end_state":       { "type": "string", "required": true,  "description": "where the unit leaves every present character (place, state), or the pointer into the scene-state ledger section that has it" },
+    "tags":            { "type": "list",   "required": false }
+  }
+}

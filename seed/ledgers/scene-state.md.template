@@ -4,7 +4,7 @@ End-of-scene state per character. Location, emotional state,
 physical state, last-known knowledge, decisions pending. The next
 scene's opening reads this to start in continuity.
 
-The `continuity-discipline.md` rule reads this file. The
+The `continuity-rules.md` rule reads this file. The
 `/scene-state` skill writes to it. The `continuity-checker`
 agent audits prose against it.
 
@@ -81,6 +81,6 @@ agent audits prose against it.
 - `ledgers/negative-space.md` — state for off-page characters
 - `ledgers/relationships.md` — pair status (updates when scene
   state shifts pair dynamic)
-- `continuity-discipline.md` rule reads this file
+- `continuity-rules.md` rule reads this file
 - `/scene-state` skill writes to it
 - `continuity-checker` agent audits it

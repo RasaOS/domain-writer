@@ -8,7 +8,7 @@ Visible only to the writer. Never published. Its asset is that
 it lets the writer plant hints, ensure continuity, and let
 readers piece together off-page action retroactively.
 
-The `negative-space-discipline.md` rule reads this file. The
+The `negative-space-rules.md` rule reads this file. The
 `/negative-space-update` skill writes to it. The
 `negative-space-tracker` agent audits it.
 
@@ -85,6 +85,6 @@ The `negative-space-discipline.md` rule reads this file. The
 - `ledgers/knowledge.md` — off-page learning events log here too
 - `ledgers/foreshadow.md` — many hints source from off-page
   action
-- `negative-space-discipline.md` rule reads this file
+- `negative-space-rules.md` rule reads this file
 - `/negative-space-update` skill writes to it
 - `negative-space-tracker` agent audits it

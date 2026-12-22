@@ -1,0 +1,21 @@
+{
+  "name": "version",
+  "description": "One official draft of one book: its tag, the commit it was built from, what changed, whether the text changed, which cover and plates, and whether it is locked. Written by tag-and-build; read by the build (the imprint) and by anyone matching a note to the text it was written against.",
+  "location": "notes/versions/*.md",
+  "template": "record.md.template",
+  "fields": {
+    "name":         { "type": "string", "required": true,  "description": "kebab-case; equals the filename and the tag, e.g. book2-draft-3-0 (dots as dashes)" },
+    "kind":         { "type": "string", "required": true,  "default": "version" },
+    "created":      { "type": "date",   "required": true },
+    "tag":          { "type": "string", "required": true,  "description": "the git tag, in the config's tag_pattern" },
+    "book":         { "type": "string", "required": true,  "description": "the book's id or short name in the writer config" },
+    "date":         { "type": "date",   "required": true,  "description": "the day the tag was cut" },
+    "commit":       { "type": "string", "required": true,  "description": "the commit the tag is on and the PDF was built from" },
+    "text_changed": { "type": "bool",   "required": true,  "default": "true", "description": "false for a cover-only or gallery-only build" },
+    "cover":        { "type": "string", "required": false, "description": "the cover used, by its render name" },
+    "plates":       { "type": "string", "required": false, "description": "the plate set or manifest used; empty for a text-only render" },
+    "locked":       { "type": "bool",   "required": true,  "default": "false", "description": "true once the tag is official: never rebuilt, re-tagged or moved" },
+    "note":         { "type": "string", "required": true,  "description": "what changed since the previous tag, in a few lines" },
+    "tags":         { "type": "list",   "required": false }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: voice-checker
-description: Independent voice audit for a passage of prose. Reads voice/benchmarks/<character>.md and voice/style-guide.md, then evaluates whether the passage matches voice across rhythm, register, vocabulary, contractions, quirks, and address conventions. Returns IN-VOICE / DRIFT / OFF-VOICE per character with specific cited offenses. Read-only. Use as a verification pass before merging prose.
+description: Independent voice audit for a passage of prose. Reads voice/benchmarks/<character>.md and the project's style guide (writer config key style_guide, default voice/style-guide.md), then evaluates whether the passage matches voice across rhythm, register, vocabulary, contractions, quirks, and address conventions. Returns IN-VOICE / DRIFT / OFF-VOICE per character with specific cited offenses. Read-only. Use as a verification pass before merging prose.
 tools: Read, Glob, Grep
 ---
 
@@ -16,7 +16,10 @@ The caller provides:
 2. **The character(s)** — whose voice. May be multiple if the
    passage has dialogue from several.
 3. **Benchmark paths** — `voice/benchmarks/<name>.md` per character
-4. **Style-guide path** — `voice/style-guide.md` (project baseline)
+4. **Style-guide path** — the project baseline. The writer config
+   names it: read `.rasa/local/writer.json`, key `style_guide`. If
+   there is no config or no such key, fall back to
+   `voice/style-guide.md`. Name the file you read in `notes:`.
 
 You read the benchmark + style guide + characters file + passage,
 and report.

@@ -134,7 +134,7 @@ Report:
 - **Cross-reference.** Memory connects to other files; orphan
   memories rot.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't promote without explicit user nod.** Even when the
   pattern seems valuable.
@@ -162,7 +162,7 @@ Report:
   craft pattern would help every project" → it's a kit
   improvement, not a per-project memory.)
 
-## What "done" looks like
+## Done when
 
 - `memory/<topic>.md` written
 - `MEMORY.md` indexed

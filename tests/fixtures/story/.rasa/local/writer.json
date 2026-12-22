@@ -1,0 +1,38 @@
+{
+  "series": "Fixture Story",
+  "manuscript_root": "manuscript",
+  "chapter_pattern": "^\\d{2}-.*\\.md$",
+  "books": [
+    {
+      "id": "a",
+      "short": "booka",
+      "label": "Book A",
+      "title": "The First Fixture",
+      "narrator": "ann",
+      "folders": ["manuscript/book-a"],
+      "part_prefix": "a",
+      "drop_scene_headers": true,
+      "aliases": ["A"]
+    },
+    {
+      "id": "b",
+      "short": "bookb",
+      "label": "Book B",
+      "title": "The Second Fixture",
+      "narrator": "bo",
+      "folders": ["manuscript/book-b"]
+    }
+  ],
+  "tag_pattern": "{short}-draft-{major}.{minor}",
+  "styles_dir": "voice/styles",
+  "versioning": "notes/versioning.md",
+  "restore_owner": "The Author",
+  "frozen_dir": "notes/frozen",
+  "period_file": "setting/period.md",
+  "style_guide": "voice/style-guide.md",
+  "pdf": {
+    "css": "tools/pdf/book.css",
+    "manifests": {"a": "tools/pdf/assets-a.py"},
+    "size_cap_mb": 7
+  }
+}
