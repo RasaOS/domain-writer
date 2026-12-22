@@ -135,7 +135,7 @@ Report:
 - **Pattern-aware.** Aggregates beyond per-scene; surfaces
   cross-scene patterns the agent can't see in isolation.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't auto-fix.** Even obvious fixes — surface; let the
   writer (or `/revise-scene`) handle them.
@@ -160,7 +160,7 @@ Report:
 - **Many fails clustered in one revision arc.** Suggest re-
   running ledger-update skills on those scenes before audit.
 
-## What "done" looks like
+## Done when
 
 - Audit report written
 - Aggregate verdicts + per-dimension rollup
@@ -171,7 +171,7 @@ Report:
 ## Related
 
 - `continuity-checker` agent — the per-scene audit unit
-- `continuity-discipline.md` rule — what's being audited
+- `continuity-rules.md` rule — what's being audited
 - `/scene-state`, `/knowledge-update`, `/negative-space-update`
   — the ledger-feeding skills (audit depends on these being
   current)

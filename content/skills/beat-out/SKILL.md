@@ -104,7 +104,7 @@ Tell the user:
 - **Format-neutral.** Works for novel chapters, TV episodes,
   film acts, comic issues. The beat shape doesn't change.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't overspecify.** A beat isn't a full scene plan; it's
   enough to draft a scene from. Three sentences of summary is
@@ -130,7 +130,7 @@ Tell the user:
 - **The unit has too many beats to fit.** Likely the unit should
   be split, or some beats compressed/merged. Surface.
 
-## What "done" looks like
+## Done when
 
 - `plot/beats.md` has the unit's beats appended in order
 - Each beat is specified per the shape above

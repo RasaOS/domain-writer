@@ -1,13 +1,14 @@
 {
   "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
-  "contract_version": "1.3.0",
+  "contract_version": "1.4.0",
   "name": "rasa.domain.writer",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "kind": "domain",
+  "nature": "brain",
   "aliases": [
     "domain-writer"
   ],
-  "description": "Story-agnostic domain kit for writing fiction — bible, characters, plot, voice, and craft ledgers, format-neutral across novel/TV/film.",
+  "description": "Story-agnostic domain for writing fiction — bible, characters, plot, voice, and craft ledgers, format-neutral across novel/TV/film. Requires rasa.core (>=0.6.0), which ships the universal brain layer (/sync, /promote, /whoami, bin/init).",
   "source": {
     "repo": "https://github.com/RasaOS/domain-writer",
     "branch": "main"
@@ -26,7 +27,6 @@
     "writing.brainstorm",
     "writing.benchmark-validation",
     "writing.project-status",
-    "writing.install-into-existing",
     "writing.canon-search",
     "writing.canon-promotion",
     "writing.continuity-audit",
@@ -37,20 +37,28 @@
     "fs:write",
     "shell:exec"
   ],
-  "requires": {},
+  "requires": {
+    "elements": [
+      {
+        "name": "rasa.core",
+        "version": ">=0.6.0"
+      }
+    ]
+  },
   "rasa": {
     "role": "domain-element",
-    "shape_pattern": "toolkit",
-    "note": "Toolkit-pattern domain (Pattern 1 per domain-core/content/SHAPE.md). Same shape as rasa.domain.code; ships writing-craft skills / rules / agents instead of engineering. Per-story workspace material (bible/, characters/, plot/, ledgers/, etc.) lives in seed/ and installs as skip-if-exists scaffolding.",
+    "shape_pattern": "hybrid",
     "identity": {
       "one_liner": "the RasaOS domain for fiction writing",
       "role": "domain",
       "subject": "fiction writing",
       "goal": "bring fiction writing into a project as an installable RasaOS domain"
-    }
+    },
+    "corpora": [],
+    "note": "Hybrid (content/SHAPE.md): toolkit (craft skills, rules, agents, the prose engine) plus structure (the tighten flow, ruling/version/continuity-sheet stamps, writer-* functions, crew cards), each half registering its own element.files entry as it lands. Skills install to .claude/skills/ (core's bin/init mirrors them to .agents/skills/); rules to .rasa/rules/domain-writer/; agents to .claude/agents/; stamps, flows and functions to .rasa/<kind>/domain-writer/. Project values live in the project-owned writer config at .rasa/local/writer.json. core's bin/init ignores scaffold and requires: skills create folders on demand and refuse without rasa.core."
   },
   "element": {
-    "description": "Files mirrored into the install target per canon ELEMENT_CONTRACT.md §7. Toolkit-shape content: skills, rules, agents install to .claude/. content/README.md is a source-repo doc and is not installed.",
+    "description": "Files mirrored into the install target per canon ELEMENT_CONTRACT.md §7. Hybrid shape (content/SHAPE.md): skills and agents install to .claude/ (skills also mirrored to .agents/skills/ by core's bin/init), rules to .rasa/rules/domain-writer/. content/README.md and content/SHAPE.md are source-repo docs and are not installed.",
     "files": [
       {
         "from": "content/README.md",
@@ -59,16 +67,22 @@
         "note": "Toolkit inventory; informational source-repo doc. Not installed into consumer projects."
       },
       {
+        "from": "content/SHAPE.md",
+        "to": "content/SHAPE.md",
+        "policy": "opt-in",
+        "note": "Why the domain is hybrid-shaped; source-repo doc. Not installed into consumer projects."
+      },
+      {
         "from": "content/skills/",
         "to": ".claude/skills/",
         "policy": "directory-mirror",
-        "note": "10 writing-craft skills: draft-scene, beat-out, voice-check, foreshadow-trace, knowledge-update, negative-space-update, scene-state, revise-scene, character-card, location-card."
+        "note": "20 writing-craft skills (core's bin/init mirrors each to .agents/skills/): audit-continuity, auto-context, beat-out, brainstorm, character-card, draft-scene, find, foreshadow-trace, knowledge-update, load-session, location-card, manuscript-export, memory-promote, negative-space-update, revise-scene, save-session, scene-state, validate-benchmark, voice-check, where-am-i."
       },
       {
         "from": "content/rules/",
-        "to": ".claude/",
+        "to": ".rasa/rules/domain-writer/",
         "policy": "directory-mirror",
-        "note": "7 writing-craft rules installed flat at .claude/ root (per domain-code precedent): canon-discipline, pov-discipline, voice-fidelity, period-fidelity, continuity-discipline, style-guide-enforcement, negative-space-discipline."
+        "note": "7 writing-craft rules, <topic>-rules.md, installed under the Element's own namespace per core's structure rules: canon, pov, voice, period, continuity, style-guide, negative-space."
       },
       {
         "from": "content/agents/",
@@ -79,20 +93,8 @@
     ]
   },
   "seed": {
-    "description": "One-time files copied at install only. Per canon ELEMENT_CONTRACT.md §7. Per-story working brain (bible/, characters/, plot/, voice/, ledgers/, setting/, MEMORY) — skip-if-exists, project-owned forever after install.",
+    "description": "One-time files copied at install only. Per canon ELEMENT_CONTRACT.md §7. Per-story working brain (bible/, characters/, plot/, voice/, ledgers/, setting/, MEMORY) — skip-if-exists, project-owned forever after install. The lockfile and the deployment layer are not seeded: rasa.core's bin/init upserts .rasa/rasa.lock.json and seeds .rasa/deployment.md (SA-036 SC-003, SC-004).",
     "files": [
-      {
-        "from": "seed/CLAUDE.md.template",
-        "to": "CLAUDE.md",
-        "policy": "skip-if-exists",
-        "note": "Per-project Claude session contract, customized for writing projects (format placeholder, voice baseline, hard-rules block). Lives in install-target root; project-owned forever."
-      },
-      {
-        "from": "seed/rasa.lock.json.template",
-        "to": ".claude/rasa.lock.json",
-        "policy": "init-only-with-sha",
-        "note": "Stamped with the Element HEAD commit SHA at init time. Lockfile shape per canon Spec §6 (Connection Contract). Substitutes {{ELEMENT_NAME}}, {{ELEMENT_KIND}}, {{ELEMENT_VERSION}}, {{ELEMENT_REPO}}, {{ELEMENT_BRANCH}}, {{ELEMENT_SHA}}, {{TODAY}} placeholders via bin/init's init-only-with-sha handler."
-      },
       {
         "from": "seed/MEMORY.md.template",
         "to": "MEMORY.md",
@@ -230,12 +232,6 @@
         "to": "setting/locations/_template.md",
         "policy": "skip-if-exists",
         "note": "Per-location dossier template. Writer copies to setting/locations/<name>.md for each recurring location."
-      },
-      {
-        "from": "seed/rasa-deployment.md.template",
-        "to": ".claude/rasa-deployment.md",
-        "policy": "skip-if-exists",
-        "note": "The DEPLOYMENT identity layer (SA-025) — project-owned; what this project is, for whom, on what platform. bin/init generates the element layer (.claude/rasa-identity.md) from rasa.identity every install."
       }
     ]
   },

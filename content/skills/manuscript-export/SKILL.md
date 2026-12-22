@@ -105,7 +105,7 @@ Report:
   editing, formatting adjustment, or "clean up" without
   explicit instruction.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't re-order scenes.** Even if you'd guess different
   order makes more sense; structure.md is the authority.
@@ -129,7 +129,7 @@ Report:
 - **Markdown contains in-world artifacts** (letters, journals
   rendered in different style). Preserve verbatim.
 
-## What "done" looks like
+## Done when
 
 - Output file written to specified or default path
 - Unit headers in place; scenes in order

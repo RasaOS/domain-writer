@@ -4,6 +4,16 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 0.4.0 — 2026-12-22
+
+### Conform to rasa.core 0.6.0 and contract 1.4.0 (W1.1, W1.2)
+
+- `requires.elements: rasa.core >=0.6.0`; `contract_version` 1.4.0; `nature: brain`; `rasa.corpora: []`; `shape_pattern: hybrid` with `content/SHAPE.md` saying why.
+- Dropped the `/sync`, `/promote` and `/whoami` skills (core ships them; SA-036 SC-001) and the lockfile and deployment seeds (core's `bin/init` upserts `.rasa/rasa.lock.json` and seeds `.rasa/deployment.md`; SC-003, SC-004).
+- `bin/init` and `bin/check-manifest` are byte-for-byte rasa.core 0.6.0's; `bin/install-into` removed (it wrapped the old installer and read `.claude/rasa.lock.json`).
+- Rules install to `.rasa/rules/domain-writer/` and are named `<topic>-rules.md`: `canon-rules.md`, `continuity-rules.md`, `negative-space-rules.md`, `period-rules.md`, `pov-rules.md`, `style-guide-rules.md`, `voice-rules.md`. Every reference in `content/` and `seed/` follows.
+- The skills entry in `rasa.json` enumerates all 20 craft skills.
+
 ## 0.3.3 — 2026-07-09
 
 ### Element identity layer (canon SA-025)

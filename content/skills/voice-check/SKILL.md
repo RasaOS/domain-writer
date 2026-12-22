@@ -106,7 +106,7 @@ notes: <freeform — e.g., "benchmark may need refresh; the
   Always consider this — flag if the prose is consistently in a
   direction the benchmark isn't.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't grade harshly to seem rigorous.** A passage can be
   in-voice and still surprise. Drift is drift; surprise is
@@ -128,7 +128,7 @@ notes: <freeform — e.g., "benchmark may need refresh; the
 - **Benchmark drift over time.** If the project's voice has
   evolved, the benchmark may need refresh. Flag.
 
-## What "done" looks like
+## Done when
 
 - A verdict + dimension scores + specific findings
 - Suggested rewrites for any drift lines

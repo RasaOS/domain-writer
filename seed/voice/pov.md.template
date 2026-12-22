@@ -1,7 +1,7 @@
 # POV
 
 The camera rules. What the prose can and cannot show. The
-`pov-discipline.md` rule reads this file.
+`pov-rules.md` rule reads this file.
 
 Vague POV ("third person, kind of limited") creates drift. Be
 specific — what can the camera see? What can it never see?
@@ -92,5 +92,5 @@ What the POV character can see / know / experience:
 
 - `voice/style-guide.md` — universal style conventions
 - `voice/benchmarks/<character>.md` — POV-specific voice
-- The `pov-discipline.md` rule reads this file
+- The `pov-rules.md` rule reads this file
 - `ledgers/negative-space.md` — what's happening off-camera

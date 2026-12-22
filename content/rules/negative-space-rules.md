@@ -92,7 +92,7 @@ writer at project start.
 - `ledgers/negative-space.md` — the off-camera log
 - `ledgers/foreshadow.md` — hint plant → payoff (often sourced
   from the negative-space log)
-- `pov-discipline.md` — the camera limits that make negative
+- `pov-rules.md` — the camera limits that make negative
   space necessary
-- `continuity-discipline.md` — on-page continuity (different
+- `continuity-rules.md` — on-page continuity (different
   concern)

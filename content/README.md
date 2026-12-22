@@ -1,6 +1,6 @@
 # content/
 
-The **Toolkit-shape** payload for `rasa.domain.writer`. Ships the
+The **hybrid-shape** payload for `rasa.domain.writer` (see `SHAPE.md`). Ships the
 universal craft scaffolding Claude carries into any writing project
 that installs this Element.
 
@@ -14,22 +14,26 @@ and is scaffolded from `seed/` at install time.
 
 ### `rules/` — 7 files
 
-Project-side gates and conventions. Installed flat to `.claude/`
-(matches `domain-code` precedent for rules).
+Project-side gates and conventions, named `<topic>-rules.md`. Installed to
+`.rasa/rules/domain-writer/` (rasa.core's structure rules: every Element's
+rules live under its own namespace).
 
 | File | What it gates |
 |------|---------------|
-| `canon-discipline.md` | Don't invent canon — check `bible/` first; raise to canon when stable |
-| `pov-discipline.md` | Camera fidelity — what the POV character can and cannot see / know |
-| `voice-fidelity.md` | Voice consistency, character-specific quirks, against per-character benchmarks |
-| `period-fidelity.md` | Era and setting authenticity, anachronism guard |
-| `continuity-discipline.md` | Knowledge / scene-state / timeline / relationship-ledger consistency |
-| `style-guide-enforcement.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
-| `negative-space-discipline.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
+| `canon-rules.md` | Don't invent canon — check `bible/` first; raise to canon when stable |
+| `pov-rules.md` | Camera fidelity — what the POV character can and cannot see / know |
+| `voice-rules.md` | Voice consistency, character-specific quirks, against per-character benchmarks |
+| `period-rules.md` | Era and setting authenticity, anachronism guard |
+| `continuity-rules.md` | Knowledge / scene-state / timeline / relationship-ledger consistency |
+| `style-guide-rules.md` | Project-specific style-guide compliance (em-dash rules, tense, register) |
+| `negative-space-rules.md` | Off-camera activity log integrity — what's happening when POV isn't watching |
 
-### `skills/` — 10 skills
+### `skills/` — 20 skills
 
-Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`.
+Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`;
+rasa.core's `bin/init` mirrors each to `.agents/skills/`. The universal
+skills (`/sync`, `/promote`, `/whoami`, `/scaffold`, `/codify`, `/flow`) are
+rasa.core's and are not shipped here (SA-036 SC-001).
 
 | Skill | Purpose |
 |-------|---------|
@@ -43,6 +47,16 @@ Each is a folder containing a `SKILL.md`. Installed to `.claude/skills/`.
 | `revise-scene/` | Revise an existing scene against rules and ledgers |
 | `character-card/` | Author or update a character file in `characters/` |
 | `location-card/` | Author or update a location file in `setting/locations/` |
+| `audit-continuity/` | Run the continuity-checker across the manuscript or an arc; unit-by-unit report |
+| `validate-benchmark/` | Lock a passage as a character's voice benchmark in `voice/benchmarks/` |
+| `find/` | Canon-aware search across bible, characters, plot, voice, ledgers, manuscript |
+| `brainstorm/` | Exploratory mode without rules-gating; promotes ideas to beats or questions at the end |
+| `where-am-i/` | Project-wide status: counts, drafted vs planned, open questions, foreshadow health |
+| `load-session/` | Session-start briefing from MEMORY, ledgers, next beats, last scene |
+| `save-session/` | Session-end state to `SAVED.md` so the next session resumes cleanly |
+| `memory-promote/` | Capture a stabilised observation or method to `memory/` and index it |
+| `manuscript-export/` | Concatenate the manuscript into one readable file |
+| `auto-context/` | Toggle the session-start and session-end hooks (`on`, `off`, `status`) |
 
 ### `agents/` — 4 agents
 

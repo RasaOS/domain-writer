@@ -1,8 +1,11 @@
 # Style-guide enforcement
 
-The project's `voice/style-guide.md` defines the universal style
-conventions for the prose — punctuation, tense, capitalization,
-formatting, register baselines, named anti-patterns to avoid.
+The project's style guide defines the universal style conventions
+for the prose — punctuation, tense, capitalization, formatting,
+register baselines, named anti-patterns to avoid. It is the file the
+writer config names (`.rasa/local/writer.json`, key `style_guide`);
+without a config or that key it is `voice/style-guide.md`. Below,
+`voice/style-guide.md` means whichever file that resolves to.
 
 This rule gates every paragraph of new prose against it.
 
@@ -62,7 +65,7 @@ screenplays. All of it.
 ## What this rule is NOT
 
 - **Not a voice-fidelity rule.** Voice is per-character (see
-  `voice-fidelity.md`); style is project-wide.
+  `voice-rules.md`); style is project-wide.
 - **Not a copy-edit pass.** Spelling, grammar, and proofreading
   are downstream. This rule is about style choices, not typos.
 - **Not a creative restraint.** A project's style guide can
@@ -73,6 +76,6 @@ screenplays. All of it.
 ## Related
 
 - `voice/style-guide.md` — the project's actual rules
-- `voice-fidelity.md` — per-character voice on top of style baseline
-- `pov-discipline.md` — camera fidelity (separate concern)
+- `voice-rules.md` — per-character voice on top of style baseline
+- `pov-rules.md` — camera fidelity (separate concern)
 - `ledgers/open-questions.md` — style gaps to surface

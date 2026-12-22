@@ -5,9 +5,12 @@ The era and setting are part of the story's contract. Period drift
 the wrong decade) breaks the spell more loudly than the writer
 expects.
 
-Period facts live in `setting/period.md` and `bible/world.md`.
-This rule gates every reference, line of dialogue, and sensory
-description against them.
+Period facts live in the project's period file and `bible/world.md`.
+The period file is the one the writer config names
+(`.rasa/local/writer.json`, key `period_file`); without a config or
+that key it is `setting/period.md`. Below, `setting/period.md` means
+whichever file that resolves to. This rule gates every reference,
+line of dialogue, and sensory description against them.
 
 ## The discipline
 
@@ -89,5 +92,5 @@ Every scene that references the world. Especially:
 
 - `setting/period.md` — cultural register, references, anchors
 - `bible/world.md` — physical / technological / social rules
-- `voice-fidelity.md` — per-character speech patterns
+- `voice-rules.md` — per-character speech patterns
 - `ledgers/open-questions.md` — verification gaps

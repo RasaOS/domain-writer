@@ -92,7 +92,7 @@ re-run the appropriate ledger-update skill.
 - **Don't make up the diagnosis.** If the scene isn't actually
   broken, say so and stop.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't rewrite "for clarity" without instruction.** Clarity is
   the writer's judgment, not yours.
@@ -112,7 +112,7 @@ re-run the appropriate ledger-update skill.
 - **The scene needs structural rewrite, not revision.** Say so;
   re-invoke `/draft-scene` from a re-beated entry instead.
 
-## What "done" looks like
+## Done when
 
 - A revised scene file
 - A delta report (what changed, why)

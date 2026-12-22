@@ -105,5 +105,5 @@ cleanly, not freehand in chat.
 - `ledgers/timeline.md`
 - `ledgers/scene-state.md`
 - `ledgers/relationships.md`
-- `negative-space-discipline.md` — the off-page log
-- `canon-discipline.md` — the world's facts
+- `negative-space-rules.md` — the off-page log
+- `canon-rules.md` — the world's facts

@@ -121,7 +121,7 @@ Report:
 - **Negative space matters.** The "what this is NOT" section
   is half the benchmark's value.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't validate a passage that hasn't been approved.** Even
   if it reads well to you, the writer's approval is the gate.
@@ -143,7 +143,7 @@ Report:
   per-arc benchmarks; reference each from `characters/<name>.md`
   with the arc stage noted.
 
-## What "done" looks like
+## Done when
 
 - `voice/benchmarks/<name>.md` written / updated
 - Dimensional analysis grounded in passage specifics
@@ -156,5 +156,5 @@ Report:
 - `voice/benchmarks/<name>.md` — the file written
 - `/voice-check` — reads the benchmark
 - `voice-checker` agent — also reads the benchmark
-- `voice-fidelity.md` rule — depends on the benchmark existing
+- `voice-rules.md` rule — depends on the benchmark existing
 - `characters/<name>.md` — cross-references the benchmark

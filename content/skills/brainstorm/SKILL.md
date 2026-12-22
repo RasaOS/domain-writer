@@ -121,7 +121,7 @@ That's a feature.
 - **Don't fence the writer.** Range widely; let connections
   surface. Don't keep saying "but canon..." — flag once, move on.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't enforce continuity.** That's drafting mode. Here, you
   can say "this conflicts with X — want to revise X, or accept
@@ -145,7 +145,7 @@ That's a feature.
 - **Brainstorm and drafting blend.** Surface — "want to switch
   modes? /draft-scene on this would fire the rules-gates."
 
-## What "done" looks like
+## Done when
 
 - The conversation ends (writer's signal, or topic exhaustion)
 - Promotion prompt offered

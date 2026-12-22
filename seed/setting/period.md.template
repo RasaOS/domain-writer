@@ -5,7 +5,7 @@ news, fashion, slang, technology — what's in the air. This file
 prevents the most common anachronism failures by pre-loading
 period-correct references.
 
-The `period-fidelity.md` rule reads this file. The
+The `period-rules.md` rule reads this file. The
 `period-fidelity-checker` agent audits against it.
 
 For real-world projects: this file IS the period authority.
@@ -133,5 +133,5 @@ register; `bible/world.md` holds the rules.
 - `bible/world.md` — the world's rules (always wins over
   cultural anchors)
 - `voice/style-guide.md` — language register baseline
-- `period-fidelity.md` rule reads this file
+- `period-rules.md` rule reads this file
 - `period-fidelity-checker` agent audits against it

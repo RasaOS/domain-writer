@@ -109,7 +109,7 @@ After the results, surface anything useful:
 - **Honest about scope.** If results exceed display threshold,
   summarize and offer to narrow.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't grep raw without grouping.** The category grouping is
   the value-add over a vanilla grep.
@@ -134,7 +134,7 @@ After the results, surface anything useful:
 - **Whole-project too large.** Sample per-category and surface
   "scope limited; sampled; use `--unit <name>` to narrow".
 
-## What "done" looks like
+## Done when
 
 - Results rendered, grouped by category
 - Meta-info surfaced (first / latest / canonical / glossary)

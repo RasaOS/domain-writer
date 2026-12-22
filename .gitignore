@@ -8,3 +8,6 @@
 
 # Temp install artifacts
 .claude/rasa.lock.json
+
+# Pinned core clone for `rasa check --element` (never committed)
+.rasa/

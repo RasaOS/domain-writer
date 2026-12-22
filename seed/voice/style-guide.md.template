@@ -4,7 +4,7 @@ The project's universal voice and style conventions. Per-character
 voice lives in `voice/benchmarks/`; this is the project-wide
 baseline.
 
-`style-guide-enforcement.md` rule checks every paragraph against
+`style-guide-rules.md` rule checks every paragraph against
 this file. Vague rules ("good writing", "tight prose") aren't
 checkable. Specific rules are: pick specific rules.
 
@@ -104,4 +104,4 @@ checkable. Specific rules are: pick specific rules.
 - `voice/pov.md` — POV specification (what the camera can show)
 - `voice/benchmarks/` — per-character voice exemplars
 - `setting/period.md` — period anchors and dialect
-- The `style-guide-enforcement.md` rule reads this file
+- The `style-guide-rules.md` rule reads this file

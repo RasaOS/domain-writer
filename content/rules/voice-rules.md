@@ -65,7 +65,7 @@ prose colored by their POV:
 ## What this rule is NOT
 
 - **Not a POV rule.** POV says *whose camera*. Voice says *how
-  they sound*. See `pov-discipline.md`.
+  they sound*. See `pov-rules.md`.
 - **Not a style-guide rule.** The project-wide style guide
   (`voice/style-guide.md`) sets universal conventions (em-dashes,
   tense, register baseline). Voice fidelity is per-character on
@@ -79,4 +79,4 @@ prose colored by their POV:
 - `voice/benchmarks/<character>.md` — the validated voice passages
 - `voice/style-guide.md` — universal voice conventions
 - `characters/<name>.md` — personality, quirks, wants
-- `pov-discipline.md` — camera fidelity
+- `pov-rules.md` — camera fidelity

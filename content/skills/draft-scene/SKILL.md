@@ -48,12 +48,12 @@ Don't skip the load. The load IS the craft.
 ### Step 3 — Apply rules before writing
 
 Hold these gates active while drafting:
-- `pov-discipline.md` — camera fidelity
-- `voice-fidelity.md` — per-character voice
-- `canon-discipline.md` — bible compliance
-- `continuity-discipline.md` — ledger compliance
-- `period-fidelity.md` — anachronism guard
-- `style-guide-enforcement.md` — universal style
+- `pov-rules.md` — camera fidelity
+- `voice-rules.md` — per-character voice
+- `canon-rules.md` — bible compliance
+- `continuity-rules.md` — ledger compliance
+- `period-rules.md` — anachronism guard
+- `style-guide-rules.md` — universal style
 
 ### Step 4 — Draft the scene
 
@@ -110,7 +110,7 @@ scene before propagating its consequences into the ledgers.
   user explicitly asks to see it inline).
 - No marketing language ("I'm excited to share…"). Just deliver.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't skip the context load.** Even if you "remember" from
   earlier in the session, re-read — the project state may have
@@ -133,7 +133,7 @@ scene before propagating its consequences into the ledgers.
 - **Scene won't close in one unit.** Fine — write what fits. Tell
   the user where it broke and what's left.
 
-## What "done" looks like
+## Done when
 
 - A file in `manuscript/` containing the scene's prose
 - Gates checked, no silent violations

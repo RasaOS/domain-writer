@@ -22,9 +22,15 @@ Both modes update `ledgers/foreshadow.md`.
 - Audit: "what foreshadows haven't paid off yet?" / "any orphan
   hints?"
 
-## Process — PLANT mode
+## Process
 
-### Step 1 — Identify the plant
+Two modes, one ledger. PLANT works a hint into a current scene;
+TRACE follows hints to a payoff (or a payoff back to its hints).
+Pick the mode from the request, then follow its steps.
+
+### PLANT mode
+
+#### Step 1 — Identify the plant
 
 - **The future event** (the payoff): which scene, which beat
 - **The current scene** (where to plant): file path
@@ -34,7 +40,7 @@ Both modes update `ledgers/foreshadow.md`.
 - **What can the POV plausibly see / register at this point**:
   must respect POV discipline
 
-### Step 2 — Load context
+#### Step 2 — Load context
 
 - The current scene's file
 - `voice/pov.md` — what the POV can show
@@ -45,7 +51,7 @@ Both modes update `ledgers/foreshadow.md`.
 - `plot/beats.md` — the payoff scene's beat (to know what's
   actually being foreshadowed)
 
-### Step 3 — Compose the plant
+#### Step 3 — Compose the plant
 
 Draft the hint. Constraints:
 - **POV-honest** — the POV character could see this
@@ -56,13 +62,13 @@ Draft the hint. Constraints:
 - **Recordable** — distinctive enough that the reader can later
   recognize "oh, that's what that was"
 
-### Step 4 — Insert into the scene
+#### Step 4 — Insert into the scene
 
 Edit the scene file with the plant. Show the user the change as
 a diff (before / after) so they can confirm the integration
 reads well.
 
-### Step 5 — Log the plant
+#### Step 5 — Log the plant
 
 Append to `ledgers/foreshadow.md`:
 
@@ -77,23 +83,23 @@ Append to `ledgers/foreshadow.md`:
 
 If the payoff already exists, mark the chain complete.
 
-## Process — TRACE mode
+### TRACE mode
 
-### Step 1 — Identify the target
+#### Step 1 — Identify the target
 
 - **A payoff** (find all plants pointing at it) — name the event
 - **A plant** (find its payoff and any other plants in the chain)
 - **All open chains** (audit mode) — list every entry in
   `ledgers/foreshadow.md` and report on completion
 
-### Step 2 — Load and scan
+#### Step 2 — Load and scan
 
 - `ledgers/foreshadow.md` — the authoritative catalog
 - `plot/beats.md` — beats that might pay off the hint
 - `manuscript/` — search for plant content if the ledger is
   incomplete (grep for the kernel phrasing)
 
-### Step 3 — Report
+#### Step 3 — Report
 
 For each chain:
 - Plant locations (file:line)
@@ -118,7 +124,7 @@ Surface to the user:
 - **Orphan hints are debt.** A hint with no payoff either gets
   paid off in a future scene or gets removed in a revision pass.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't plant something the writer hasn't committed to.** A
   hint about a future reveal locks the writer in. Confirm the
@@ -143,7 +149,7 @@ Surface to the user:
   POV that pays off in character B's POV. Works; ensure neither
   POV's knowledge ledger gets corrupted.
 
-## What "done" looks like
+## Done when
 
 - Plant mode: hint integrated into the scene, ledger updated,
   chain logged

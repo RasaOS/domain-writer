@@ -110,7 +110,7 @@ Report:
 - **Per-character × per-secret.** Don't simplify to "everyone
   knows" or "nobody knows" unless it's truly universal.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't invent secrets.** Only the universe of facts in `bible/`
   plus reveals already on-page. New facts arrive via canon-
@@ -132,7 +132,7 @@ Report:
 - **The scene contradicts a prior reveal.** This is a continuity
   issue — surface, don't smooth over.
 
-## What "done" looks like
+## Done when
 
 - The scene's knowledge events all logged
 - The ledger's matrix / log structure preserved

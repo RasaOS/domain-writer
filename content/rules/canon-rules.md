@@ -58,9 +58,9 @@ canon-conflict question (don't silently overwrite canon).
 ## What this rule is NOT
 
 - **Not a style rule.** Doesn't gate voice, tense, register — see
-  `voice-fidelity.md` and `style-guide-enforcement.md`.
+  `voice-rules.md` and `style-guide-rules.md`.
 - **Not a continuity rule.** Doesn't gate "who knew X when" — see
-  `continuity-discipline.md`.
+  `continuity-rules.md`.
 - **Not a creativity restraint.** New ideas, themes, subplots,
   scenes are welcome — they're additive. This rule only fires when
   prose contradicts what's already decided.
@@ -71,4 +71,4 @@ canon-conflict question (don't silently overwrite canon).
 - `characters/` — per-character canon
 - `ledgers/decisions.md` — rulings en route to canon
 - `ledgers/open-questions.md` — known canon gaps
-- `continuity-discipline.md` — the consistency check across canon
+- `continuity-rules.md` — the consistency check across canon

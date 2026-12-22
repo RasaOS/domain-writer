@@ -64,10 +64,10 @@ Every scene. Every paragraph. Nothing is exempt.
 ## What this rule is NOT
 
 - **Not a voice rule.** Voice fidelity is a separate gate — see
-  `voice-fidelity.md`. (POV says *whose* camera; voice says *how*
+  `voice-rules.md`. (POV says *whose* camera; voice says *how*
   they sound.)
 - **Not a knowledge-ledger rule.** Knowledge discipline is
-  `continuity-discipline.md`. POV gates what the camera CAN see;
+  `continuity-rules.md`. POV gates what the camera CAN see;
   knowledge gates what's been LEARNED on-page yet.
 - **Not a rigid genre rule.** A project may break POV intentionally
   (a single line of omniscient comment in an otherwise first-person
@@ -78,5 +78,5 @@ Every scene. Every paragraph. Nothing is exempt.
 
 - `voice/pov.md` — the project's POV specification
 - `voice/style-guide.md` — voice rules
-- `continuity-discipline.md` — what's been learned on-page
-- `negative-space-discipline.md` — off-camera log
+- `continuity-rules.md` — what's been learned on-page
+- `negative-space-rules.md` — off-camera log

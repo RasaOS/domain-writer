@@ -90,7 +90,7 @@ Report:
 - **Variants are useful.** Same place at midnight vs. noon vs. in
   a thunderstorm — note what changes.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't card every location.** Recurring or significant only.
 - **Don't invent geography that contradicts `bible/world.md`.**
@@ -114,7 +114,7 @@ Report:
 - **Real-world location.** Period-correct details matter — what
   did it look / sound / smell like at the story's time, not now.
 
-## What "done" looks like
+## Done when
 
 - `setting/locations/<name>.md` written or updated
 - Cross-references consistent

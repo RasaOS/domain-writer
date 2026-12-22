@@ -21,7 +21,7 @@ produces a briefing.
 
 ### Step 1 — Confirm project shape
 
-Read `.claude/rasa.lock.json` to confirm `rasa.domain.writer` is
+Read `.rasa/rasa.lock.json` to confirm `rasa.domain.writer` is
 installed. If a different Element is installed (or none), surface
 and stop — wrong project for this skill.
 
@@ -98,7 +98,7 @@ context, not project canon.
   over silence with synthetic content.
 - **Structured.** The briefing is consumable at a glance; not prose.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't draft prose during this skill.** This is bootstrap, not
   drafting. Even if the recommended next move is "draft Beat N",
@@ -127,7 +127,7 @@ context, not project canon.
   N more recent scenes than the ledgers reflect — `/scene-state`
   and `/knowledge-update` may have been skipped."
 
-## What "done" looks like
+## Done when
 
 - A briefing rendered in chat
 - All major dimensions covered (state, open questions, recent

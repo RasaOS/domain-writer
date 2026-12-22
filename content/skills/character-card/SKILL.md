@@ -93,7 +93,7 @@ Report:
 - **Surface gaps.** A character with no voice benchmark, no wants,
   no fears — flag.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't invent secrets or voice quirks the writer hasn't
   approved.** Surface and ask.
@@ -116,7 +116,7 @@ Report:
 - **Group / ensemble entity.** May warrant its own card under
   `characters/` or `bible/factions.md` depending on scope.
 
-## What "done" looks like
+## Done when
 
 - `characters/<name>.md` written or updated
 - All cross-references consistent

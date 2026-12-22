@@ -1,7 +1,7 @@
 # Voice benchmark — <Character>
 
 A validated passage of prose that captures this character's
-authentic voice. The `voice-fidelity.md` rule and `/voice-check`
+authentic voice. The `voice-rules.md` rule and `/voice-check`
 skill compare new prose against this passage.
 
 If this character doesn't have a benchmark yet, new prose has no
@@ -86,6 +86,6 @@ reference. Validate one as early as possible after drafting begins.
 - `voice/style-guide.md` — universal style baseline this voice
   sits on top of
 - `voice/pov.md` — POV specification
-- The `voice-fidelity.md` rule reads this file
+- The `voice-rules.md` rule reads this file
 - The `/voice-check` skill compares against this file
 - The `voice-checker.md` agent compares against this file

@@ -103,7 +103,7 @@ Report:
   established, not what the writer or you imagine.
 - **Format-neutral.** Works across novel / TV / film / comic.
 
-## What you must NOT do
+## What NOT to do
 
 - **Don't infer state changes that weren't on-page.** A character
   is "sad" only if the scene shows it (directly or via behavior).
@@ -125,7 +125,7 @@ Report:
   deceased in `characters/<name>.md`; their scene-state stops
   updating from here.
 
-## What "done" looks like
+## Done when
 
 - Every present character has an end-of-scene entry
 - The ledger structure preserved

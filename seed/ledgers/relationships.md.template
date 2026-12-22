@@ -3,7 +3,7 @@
 Per-pair status and trajectory. Who is what to whom, and how it
 shifts across the story.
 
-The `continuity-discipline.md` rule reads this file. The
+The `continuity-rules.md` rule reads this file. The
 `/scene-state` skill updates it when pair dynamics shift.
 
 ---
@@ -86,4 +86,4 @@ The `continuity-discipline.md` rule reads this file. The
   characters
 - `ledgers/scene-state.md` — end-of-scene state including
   relationship status
-- `continuity-discipline.md` rule reads this file
+- `continuity-rules.md` rule reads this file
